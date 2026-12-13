@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123875">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="K.SELMA Private School — Official academic portal and student community platform.">
+  <title>K.SELMA | Établissement Privé d'Excellence</title>
+
+  <!-- Icons & installable app -->
+  <link rel="icon" type="image/png" href="/Kselam-xxx.png">
+  <link rel="apple-touch-icon" href="/Kselam-xxx.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="K.SELMA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Type: Fraunces for titles, Manrope for the interface -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Manrope:wght@400..800&display=swap">
+
+  <!-- theme.css loads first so the new styles.css has the final word -->
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Public School Showcase Frame -->
+  <iframe 
+    id="school-site-frame" 
+    class="school-site-frame" 
+    src="/school-site.html" 
+    title="K.SELMA Official School Website"
+    loading="eager">
+  </iframe>
+
+  <!-- Authentication / Login Screen -->
+  <section id="login-screen" class="login-screen hidden" aria-label="Sign in to K.SELMA">
+    <div class="login-art">
+      <div class="login-art-top">
+        <img class="brand-mark" src="/Kselam-xxx.png" alt="K.SELMA Academic Crest">
+        <span class="login-art-name">K.SELMA</span>
+      </div>
+      <div class="login-art-content">
+        <p class="eyebrow">YOUR SCHOOL COMMUNITY</p>
+        <h1>School life,<br><em>closer together.</em></h1>
+        <p class="login-copy">A bright, dedicated space to share, learn, and stay connected with your K.SELMA academic community.</p>
+      </div>
+      <div class="login-orbit orbit-one" aria-hidden="true"></div>
+      <div class="login-orbit orbit-two" aria-hidden="true"></div>
+      <span class="art-caption">K.SELMA · EXCELLENCE, CONNECT &amp; GROW</span>
+    </div>
+
+    <div class="login-panel">
+      <form id="login-form" class="login-form" novalidate>
+        <div class="mobile-brand">
+          <img class="brand-mark" src="/Kselam-xxx.png" alt="K.SELMA Academic Crest">
+          <span>K.SELMA</span>
+        </div>
+
+        <header class="form-header">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>Sign in to your portal</h2>
+          <p class="muted">Pick up right where your classes and community are.</p>
+        </header>
+
+        <div class="form-fields">
+          <label for="login-username">
+            <span>Username</span>
+            <input
+              id="login-username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="Enter your username"
+              required>
+          </label>
+
+          <label for="login-password">
+            <span>Password</span>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required>
+          </label>
+        </div>
+
+        <div id="login-error" class="form-error" role="alert" aria-live="polite"></div>
+
+        <button class="primary-button wide" type="submit">
+          <span>Sign in</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p class="login-foot">A thoughtful digital campus, built for K.SELMA Private School.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Authenticated Application Shell -->
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" aria-label="Primary Sidebar">
+      <a class="wordmark" href="#home" data-room="home" aria-label="K.SELMA Home">
+        <img class="brand-mark" src="/Kselam-xxx.png" alt="K.SELMA Crest">
+        <span class="wordmark-text">K.SELMA<small>PRIVATE SCHOOL</small></span>
+      </a>
+
+      <nav id="room-nav" class="room-nav" aria-label="Main navigation">
+        <button type="button" data-room="home" class="nav-item active" aria-label="Home" title="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          <span class="nav-text">Home</span>
+        </button>
+
+        <button type="button" data-action="new-post" class="nav-item" aria-label="Create post" title="Create post">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>
+          <span class="nav-text">Create post</span>
+        </button>
+
+        <button type="button" data-room="notifications" class="nav-item" aria-label="Notifications" title="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span class="nav-text">Notifications</span>
+        </button>
+
+        <button type="button" data-room="school" class="nav-item" aria-label="School tools" title="School tools">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 4l9 5-9 5-9-5Z"/><path d="M7 11.2V16c2.8 2.4 7.2 2.4 10 0v-4.8M21 9v6"/></svg>
+          <span class="nav-text">School tools</span>
+        </button>
+
+        <button type="button" data-room="explore" class="nav-item" aria-label="Explore" title="Explore">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></svg>
+          <span class="nav-text">Explore</span>
+        </button>
+
+        <button type="button" data-room="program" class="nav-item" aria-label="My program" title="My program">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>
+          <span class="nav-text">My program</span>
+        </button>
+
+        <button type="button" data-room="messages" class="nav-item" aria-label="Messages" title="Messages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+          <span class="nav-text">Messages</span>
+        </button>
+
+        <button type="button" data-room="work" class="nav-item hidden" aria-label="Work" title="Work">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg>
+          <span class="nav-text">Work</span>
+        </button>
+
+        <button type="button" data-room="profile" class="nav-item" aria-label="Profile" title="Profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span class="nav-text">Profile</span>
+        </button>
+
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <!-- Dynamic Room View Container -->
+      <div id="room-content" class="room-content"></div>
+    </main>
+  </div>
+
+  <!-- Global Feedback & Modals -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <!-- Application Script -->
+  <script src="/password-toggle.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

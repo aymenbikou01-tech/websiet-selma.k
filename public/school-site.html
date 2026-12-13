@@ -1,0 +1,1161 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061a33">
+<title>K.SELMA | Établissement Privé d'Excellence</title>
+<link rel="icon" type="image/png" href="/Kselam-xxx.png">
+<link rel="apple-touch-icon" href="/Kselam-xxx.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K.SELMA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/password-toggle.js" defer></script>
+<script src="/site-language.js" defer></script>
+
+<style>
+:root {
+ --navy:#092957;
+ --sec-dark:#04142c;
+ --blue:#174b91;
+ --gold:#d5a32c;
+ --light:#f5f7fc;
+ --white:#fff;
+ --text:#24344f;
+ --muted:#718096;
+ --border:#e6ebf2;
+ --shadow:0 12px 35px rgba(9,41,87,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text);overflow-x:hidden}
+@media(min-width:851px){body{padding-bottom:0}}
+
+button,a{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1150px,92%);margin:auto}
+
+/* SVG ICONS */
+.svg-icon {
+ width: 20px;
+ height: 20px;
+ stroke: currentColor;
+ stroke-width: 2;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ fill: none;
+ display: inline-block;
+ vertical-align: middle;
+}
+.svg-icon-lg {
+ width: 34px;
+ height: 34px;
+ stroke: var(--gold);
+ stroke-width: 1.8;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ fill: none;
+}
+
+/* HEADER */
+header{height:78px;background:rgba(255,255,255,.97);backdrop-filter:blur(15px);position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--border)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo img{width:52px;height:52px;object-fit:contain}
+.logo h2{font-family:Georgia,serif;font-size:22px;color:var(--navy)}
+.logo small{display:block;font-size:8.5px;color:var(--gold);letter-spacing:2px;font-weight:bold;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:5px}
+.nav-links button{background:transparent;border:0;padding:9px 11px;font-size:11px;font-weight:bold;color:var(--navy);border-radius:8px;transition:.2s}
+.nav-links button:hover,.nav-links button.active{background:var(--gold);color:white}
+.nav-links .auth-btn{background:var(--navy);color:white}
+.nav-links .reg-btn{background:var(--gold);color:white}
+.nav-links .admin-only-btn{background:#031b40;color:var(--gold);border:1px solid var(--gold)}
+.site-language{position:relative;z-index:1101;flex:0 0 auto;margin-left:10px}
+.site-language-toggle{display:flex;align-items:center;gap:7px;min-height:38px;padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:#f4f7fc;color:var(--navy);font-size:10px;font-weight:bold}
+.site-language-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-language-menu{position:absolute;top:calc(100% + 7px);right:0;z-index:1102;min-width:132px;padding:5px;border:1px solid var(--border);border-radius:11px;background:white;box-shadow:0 12px 30px rgba(9,41,87,.2)}
+.site-language-menu[hidden]{display:none}
+.site-language-menu button{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:var(--navy);text-align:left;font-size:11px;font-weight:bold}
+.site-language-menu button:hover,.site-language-menu button[aria-pressed="true"]{background:#eaf1fc;color:var(--blue)}
+.site-language-menu button[aria-pressed="true"]::after{content:"✓";float:right;color:var(--gold)}
+.menu-btn{display:none;border:0;background:var(--navy);color:white;padding:10px 12px;border-radius:8px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;padding:12px 22px;border-radius:9px;font-size:12px;font-weight:bold;transition:.25s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:white}
+.white{background:white;color:var(--navy);border:1px solid var(--border)}
+
+.page{display:none;min-height:68vh;animation:appear .4s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* MOBILE BOTTOM NAVIGATION BAR (EMOJIS) */
+.mobile-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:white;border-top:1px solid var(--border);z-index:2000;justify-content:space-around;align-items:center;box-shadow:0 -5px 20px rgba(0,0,0,0.08)}
+.mobile-bottom-nav button{background:transparent;border:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:var(--muted);font-weight:bold;gap:3px}
+.mobile-bottom-nav button svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mobile-bottom-nav button.active{color:var(--navy)}
+
+/* HERO & STATS */
+.hero{background:linear-gradient(120deg,#f9fbff,#eaf1fc);padding:60px 0}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:45px}
+.eyebrow{color:#a87b16;font-weight:bold;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.hero h1{font-family:Georgia,serif;font-size:clamp(40px,6vw,70px);color:var(--navy);margin:12px 0 5px}
+.hero h2{font-family:Georgia,serif;color:var(--gold);font-size:24px;margin-bottom:16px}
+.hero p{font-size:14px;line-height:1.9;color:#58677f;max-width:500px;margin-bottom:24px}
+.hero-image{position:relative}
+.hero-image:before{content:"";position:absolute;inset:-12px 12px 15px -12px;border:3px solid var(--gold);border-radius:25px;transform:rotate(-2deg)}
+.hero-image img{position:relative;width:100%;height:385px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow)}
+.image-caption{position:absolute;bottom:15px;left:15px;background:white;padding:13px 18px;border-radius:10px;font-size:11px;font-weight:bold;color:var(--navy);box-shadow:var(--shadow);display:flex;align-items:center;gap:8px}
+
+.wishes-banner{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;padding:28px 32px;border-radius:16px;margin:30px 0;box-shadow:var(--shadow);border-left:5px solid var(--gold)}
+.wishes-banner h3{font-family:Georgia,serif;font-size:20px;color:var(--gold);margin-bottom:8px}
+.wishes-banner p{font-size:13.5px;line-height:1.7;color:#e2e8f0}
+
+.stats{margin-top:-10px;position:relative;z-index:2}
+.stats-grid{background:white;padding:24px;border-radius:15px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border:0}
+.stat strong{display:block;color:var(--navy);font-family:Georgia,serif;font-size:26px;margin:6px}
+.stat span{color:var(--muted);font-size:11px;font-weight:bold}
+
+.section{padding:60px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-family:Georgia,serif;font-size:32px;color:var(--navy);margin-bottom:10px}
+.section-title p{font-size:13px;color:var(--muted);max-width:650px;margin:auto}
+.line{width:65px;height:3px;background:var(--gold);margin:14px auto}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+.card{background:white;border:1px solid var(--border);border-radius:15px;overflow:hidden;box-shadow:0 5px 20px rgba(9,41,87,.04);transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-body{padding:24px}
+.card h3{font-family:Georgia,serif;color:var(--navy);font-size:20px;margin-bottom:12px}
+.card p{color:var(--muted);font-size:12.5px;line-height:1.8;margin-bottom:14px}
+.icon-box{width:54px;height:54px;background:#f0f4fc;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:22px 22px 0;color:var(--navy)}
+
+.about-box{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;background:white;padding:40px;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.about-logo-card{text-align:center;padding:30px;background:linear-gradient(145deg,#f8faff,#eef3fc);border-radius:16px;border:1px dashed var(--gold)}
+.about-logo-card img{width:155px;height:155px;object-fit:contain;margin-bottom:15px}
+.about-text h3{font-family:Georgia,serif;font-size:26px;color:var(--navy);margin-bottom:15px}
+.about-text p{font-size:13.5px;line-height:1.9;color:#4a5568;margin-bottom:15px}
+.check-list{list-style:none;margin-top:15px}
+.check-list li{font-size:13px;color:var(--navy);font-weight:bold;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+
+/* LEVELS & PROGRAMS */
+.cycle-nav-bar{display:flex;justify-content:center;gap:12px;margin-bottom:35px;flex-wrap:wrap}
+.cycle-jump-btn{background:white;border:2px solid var(--navy);color:var(--navy);padding:11px 22px;border-radius:30px;font-size:12px;font-weight:bold;transition:.25s}
+.cycle-jump-btn:hover{background:var(--navy);color:white}
+
+.level-detail-card{background:white;border:1px solid var(--border);border-radius:20px;padding:40px;margin-bottom:45px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.level-detail-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--navy)}
+.level-detail-card.gold-top::before{background:var(--gold)}
+
+.level-header{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:2px solid var(--light);padding-bottom:22px;margin-bottom:26px;flex-wrap:wrap;gap:15px}
+.level-badge{background:var(--navy);color:white;padding:7px 16px;border-radius:20px;font-size:11px;font-weight:bold;letter-spacing:1px;display:inline-block}
+.level-badge.gold-bg{background:var(--gold)}
+.level-meta-box{background:#f8faff;border:1px solid var(--border);padding:14px 20px;border-radius:12px;font-size:12px;line-height:1.7}
+
+.level-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:35px}
+.sub-block-title{font-family:Georgia,serif;color:var(--navy);font-size:17px;margin:22px 0 12px;display:flex;align-items:center;gap:8px;border-left:3px solid var(--gold);padding-left:10px}
+
+.level-years-detailed{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:12px}
+.year-card-detailed{background:#fbfcff;border:1px solid var(--border);padding:15px;border-radius:12px;transition:.2s}
+.year-card-detailed:hover{border-color:var(--gold);background:#fffdf7}
+.year-card-detailed strong{display:block;color:var(--navy);font-size:14px;margin-bottom:5px}
+.year-card-detailed .tag-age{display:inline-block;background:#e6eefc;color:var(--blue);font-size:10px;font-weight:bold;padding:2px 8px;border-radius:10px;margin-bottom:7px}
+.year-card-detailed p{font-size:11.5px;color:#5a677d;line-height:1.6}
+
+.program-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}
+.program-table th{background:var(--navy);color:white;padding:10px 12px;text-align:left;font-weight:bold}
+.program-table td{border:1px solid var(--border);padding:10px 12px;color:var(--text);line-height:1.5}
+.program-table tr:nth-child(even){background:#f8faff}
+
+.filiere-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:15px}
+.filiere-box{background:white;border:1px solid var(--border);border-left:4px solid var(--navy);padding:15px;border-radius:10px}
+.filiere-box.gold-border{border-left-color:var(--gold)}
+.filiere-box h5{font-family:Georgia,serif;color:var(--navy);font-size:14px;margin-bottom:6px}
+.filiere-box p{font-size:11.5px;color:var(--muted);line-height:1.6}
+
+.page-header{background:linear-gradient(120deg,#092957,#174b91);padding:55px 0;color:white}
+.page-header h1{font-family:Georgia,serif;font-size:40px;margin:10px 0}
+.page-header p{max-width:650px;color:#dce7f8;font-size:13px;line-height:1.8}
+.page-header small{color:#f1ca6b;font-weight:bold;letter-spacing:1px}
+
+/* CONTACT & FORMS */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:35px}
+.contact-info-card{background:var(--navy);color:white;padding:35px;border-radius:18px;box-shadow:var(--shadow)}
+.contact-info-card h3{font-family:Georgia,serif;font-size:24px;margin-bottom:15px;color:var(--gold)}
+.contact-item{display:flex;align-items:flex-start;gap:15px;margin:22px 0}
+.contact-item .icon{background:rgba(255,255,255,.12);padding:12px;border-radius:10px;color:var(--gold);display:flex;align-items:center;justify-content:center}
+.contact-item h4{font-size:13px;color:#f1ca6b;margin-bottom:4px}
+.contact-item p{font-size:12.5px;color:#e2e8f0;line-height:1.6}
+.contact-social-box{display:flex;flex-direction:column;justify-content:center;background:white;padding:28px;border-radius:18px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.contact-social-box h3{font-family:Georgia,serif;font-size:24px;color:var(--navy);margin-bottom:10px}
+.contact-social-box p{font-size:12.5px;line-height:1.7;color:var(--muted);margin-bottom:18px}
+.contact-social-actions{display:flex;flex-direction:column;gap:12px}
+.contact-social-actions .btn{width:100%;justify-content:center}
+.map-frame{position:relative;display:block;width:100%;height:350px;border:0;border-radius:16px;box-shadow:var(--shadow);margin-top:30px;overflow:hidden}
+.map-frame-link-label{position:absolute;right:14px;bottom:14px;padding:10px 14px;border-radius:9px;background:var(--navy);color:white;font-size:12px;font-weight:bold;box-shadow:var(--shadow)}
+.map-frame:hover .map-frame-link-label{background:var(--blue)}
+
+.form-container{max-width:480px;margin:40px auto;background:white;padding:35px;border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.form-box{background:white;padding:28px;border-radius:18px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.field{margin:14px 0}
+.field label{display:block;font-size:12px;font-weight:bold;color:var(--navy);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;outline:none;font-size:12px;background:#fbfcff}
+.password-input-wrap{position:relative;display:block;width:100%}
+.password-input-wrap>input{padding-inline-end:46px}
+.password-input-wrap>input::-ms-reveal{display:none}
+.password-toggle{position:absolute;inset-inline-end:8px;bottom:5px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted)}
+.password-toggle:hover{background:#eef2f8;color:var(--navy)}
+.password-toggle:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.alert-msg{padding:12px;border-radius:8px;font-size:12px;margin-top:12px;display:none;font-weight:bold}
+.alert-err{background:#fff5f5;color:#b00020;border:1px solid #feb2b2}
+.alert-ok{background:#f0fff4;color:#0a7a3a;border:1px solid #9ae6b4}
+
+/* INSTAGRAM STYLE FEED & STORIES */
+.insta-container{max-width:680px;margin:25px auto}
+.stories-bar{display:flex;gap:14px;overflow-x:auto;padding-bottom:15px;margin-bottom:20px}
+.story-ring{width:64px;height:64px;border-radius:50%;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);padding:2.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.story-inner{width:59px;height:59px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;color:var(--navy);overflow:hidden}
+.story-inner img{width:100%;height:100%;object-fit:cover}
+
+.insta-card{background:white;border:1px solid var(--border);border-radius:14px;margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden}
+.insta-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--light)}
+.insta-user{display:flex;align-items:center;gap:10px}
+.insta-avatar{width:38px;height:38px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;overflow:hidden}
+.insta-avatar img{width:100%;height:100%;object-fit:cover}
+.insta-content{padding:16px;font-size:13px;line-height:1.7;white-space:pre-line}
+.insta-media{width:100%;max-height:420px;object-fit:cover;background:#000}
+.insta-actions{padding:12px 16px;border-top:1px solid var(--light);display:flex;gap:20px;align-items:center;font-size:12px;font-weight:bold}
+.insta-actions button{background:transparent;border:0;display:flex;align-items:center;gap:6px;color:var(--navy);font-weight:bold}
+
+.comments-toggle-btn{background:#f0f4fc;color:var(--navy);border:0;padding:6px 12px;border-radius:6px;font-size:11.5px;cursor:pointer;font-weight:bold}
+.comments-container{display:none;padding:14px 16px;background:#fafbfc;border-top:1px solid var(--light)}
+.comments-container.show{display:block}
+.comment-item{font-size:12px;padding:7px 0;border-bottom:1px dashed var(--border)}
+.comment-box-input{display:flex;gap:8px;margin-top:10px}
+.comment-box-input input{flex:1;padding:9px;border:1px solid var(--border);border-radius:8px;font-size:12px}
+
+/* TEACHER ROOM & SCHEDULES */
+.room-box{background:white;border:1px solid var(--border);padding:25px;border-radius:14px;margin-bottom:20px;box-shadow:var(--shadow)}
+.schedule-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+.schedule-table th, .schedule-table td{border:1px solid var(--border);padding:11px;text-align:center}
+.schedule-table th{background:var(--navy);color:white}
+
+/* ADMIN DASHBOARD (SECURITY BACKGROUND THEME) */
+.admin-body-bg {
+ background: linear-gradient(135deg, #061a33 0%, #030d1a 100%);
+ min-height: 85vh;
+ padding: 30px 0;
+}
+.admin-card-sec {
+ background: rgba(255, 255, 255, 0.98);
+ border: 1px solid rgba(213, 163, 44, 0.3);
+ border-top: 5px solid var(--gold);
+ border-radius: 16px;
+ padding: 25px;
+ box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+ margin-bottom: 25px;
+}
+.admin-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+.admin-table th{background:var(--navy);color:white;padding:12px;text-align:left}
+.admin-table td{border:1px solid var(--border);padding:10px 12px;background:white}
+.admin-table tr:hover td{background:#f0f6ff;cursor:pointer}
+
+.code-list-box{margin-top:15px;border-top:1px solid var(--border);padding-top:12px;max-height:240px;overflow-y:auto}
+.code-item{display:flex;align-items:center;justify-content:space-between;background:#f8faff;padding:9px 12px;border-radius:8px;border:1px solid var(--border);margin-bottom:8px;font-size:12px}
+.code-tag{font-family:monospace;font-weight:bold;color:var(--navy);background:#e2e8f0;padding:4px 8px;border-radius:5px}
+
+/* MODAL POPUPS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(3,27,64,0.85);backdrop-filter:blur(5px);z-index:9999;align-items:center;justify-content:center;padding:15px}
+.modal-overlay.show{display:flex;animation:appear .25s ease}
+.modal-card{background:white;width:min(560px,95%);border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.3);border:2px solid var(--gold)}
+.modal-top{background:var(--navy);color:white;padding:18px 22px;display:flex;align-items:center;justify-content:between}
+.modal-body{padding:25px;max-height:82vh;overflow-y:auto}
+
+/* FOOTER */
+footer{background:#031b40;color:white;padding:50px 0 20px;margin-top:50px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px}
+.footer-col h3{font-size:14px;margin-bottom:18px;color:var(--gold)}
+.footer-col p,.footer-col a{display:flex;align-items:center;gap:8px;color:#cbd7e9;font-size:12px;margin:10px 0;cursor:pointer;transition:.2s}
+.footer-col a:hover{color:var(--gold);padding-left:4px}
+.footer-logo{width:65px;height:65px;object-fit:contain;background:white;border-radius:50%;padding:5px}
+.copyright{border-top:1px solid #ffffff25;margin-top:35px;padding-top:20px;display:flex;justify-content:space-between;font-size:11px;color:#cbd7e9}
+
+body.app-launch header,
+body.app-launch footer,
+body.app-launch #mobileBottomNav{display:none!important}
+body.app-launch .page.active{min-height:100vh;display:flex;align-items:center;padding:20px 0}
+body.app-launch .form-container{width:min(480px,94%);margin:0 auto}
+
+@media(max-width:850px){
+ body.app-view{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .mobile-bottom-nav.visible{display:flex}
+ .nav-links{display:none}
+ header{height:70px}
+ .nav{position:relative;gap:12px}
+ .site-language{margin-left:auto}
+ .site-language-menu{right:0}
+ .logo{min-width:0;gap:9px}
+ .logo img{width:44px;height:44px}
+ .logo h2{font-size:19px}
+ .logo small{font-size:7px;letter-spacing:1.5px}
+ .menu-btn{display:block;min-width:44px;min-height:42px}
+ .nav-links.open{display:flex;position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:1100;max-height:calc(100dvh - 90px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:6px;padding:10px;background:rgba(255,255,255,.98);border:1px solid var(--border);border-radius:13px;box-shadow:0 16px 38px rgba(9,41,87,.18);backdrop-filter:blur(16px)}
+ .nav-links.open #publicNav{display:flex!important;flex-direction:column;align-items:stretch;gap:4px;width:100%}
+ .nav-links.open #publicNav button{width:100%;min-height:42px;text-align:left;padding:11px 13px}
+ .hero{padding:36px 0}
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .hero-image img{height:clamp(230px,48vw,360px)}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(n+3){border-top:1px solid var(--border);padding-top:12px}
+ .grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .grid-2,.about-box,.level-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .about-box{padding:25px}
+ .level-detail-card{padding:25px}
+ .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+ .page-header{padding:40px 0}
+ .page-header h1{font-size:34px}
+ .admin-card-sec{padding:18px}
+ .form-box{overflow-x:auto}
+ .schedule-table{min-width:620px}
+}
+
+@media(max-width:560px){
+ .container{width:94%}
+ .logo img{width:39px;height:39px}
+ .logo h2{font-size:17px}
+ .logo small{font-size:6.5px;letter-spacing:1.2px}
+ .menu-btn{padding:9px 11px}
+ .site-language-toggle{min-height:36px;padding:6px 8px}
+ .hero{padding:28px 0}
+ .hero-grid{gap:22px}
+ .hero h1{font-size:clamp(38px,12vw,52px)}
+ .hero h2{font-size:20px}
+ .hero p{font-size:13px;line-height:1.75}
+ .hero .btn{width:100%;justify-content:center;margin:4px 0}
+ .hero-image img{height:235px}
+ .image-caption{left:8px;bottom:8px;padding:9px 11px;font-size:9px}
+ .wishes-banner{padding:20px;margin:22px 0}
+ .wishes-banner h3{font-size:17px}
+ .wishes-banner p{font-size:12px}
+ .section{padding:40px 0}
+ .section-title{margin-bottom:26px}
+ .section-title h2{font-size:25px}
+ .grid-3{grid-template-columns:minmax(0,1fr);gap:13px}
+ .stats-grid{gap:9px;padding:13px}
+ .stat strong{font-size:22px}
+ .stat span{font-size:9px}
+ .about-box{padding:17px}
+ .about-text h3{font-size:22px}
+ .level-detail-card{padding:18px;margin-bottom:25px}
+ .level-header{gap:10px;padding-bottom:15px;margin-bottom:18px}
+ .level-meta-box{padding:11px 13px;font-size:11px}
+ .page-header{padding:32px 0}
+ .page-header h1{font-size:29px}
+ .page-header p{font-size:12px}
+ .form-container{width:94%;margin:24px auto;padding:20px}
+ .form-box,.room-box,.contact-info-card,.contact-social-box{padding:17px}
+ .insta-container{width:94%;margin:18px auto}
+ .insta-header{padding:11px 12px}
+ .insta-content{padding:13px;font-size:12px}
+ .insta-actions{padding:10px 12px;gap:14px}
+ .story-ring{width:56px;height:56px}
+ .story-inner{width:51px;height:51px}
+ .footer-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ footer{padding:35px 0 18px}
+ .copyright{flex-direction:column;gap:8px;margin-top:24px;font-size:10px}
+ .modal-card{width:100%}
+ .modal-body{padding:17px;max-height:75dvh}
+ .mobile-bottom-nav button svg.icon{width:19px;height:19px}
+}
+
+#publicNav .install-nav-btn{background:linear-gradient(135deg,#092957,#174b91);color:#f5d875;border:1px solid rgba(213,163,44,.65)}
+#publicNav .install-nav-btn:hover,#publicNav .install-nav-btn.active{background:var(--gold);color:white}
+.install-app-page{min-height:calc(100vh - 78px);padding:48px 0 64px;background:linear-gradient(145deg,#04142c 0%,#092957 48%,#174b91 100%);color:white}
+.install-page-heading{margin:0 auto 24px;text-align:center}
+.install-page-heading>span{color:#f1ca6b;font-size:10px;font-weight:bold;letter-spacing:2px}
+.install-page-heading h1{margin:9px 0;color:white;font:700 clamp(27px,4vw,40px) Georgia,serif}
+.install-page-heading p{color:#d5e0f0;font-size:13px;line-height:1.7}
+.install-website-hero{position:relative;display:flex;align-items:flex-end;min-height:340px;overflow:hidden;border:1px solid rgba(213,163,44,.55);border-radius:22px;background:#061a33;box-shadow:0 20px 46px rgba(0,0,0,.26);isolation:isolate}
+.install-website-hero>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.install-website-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,18,42,.94),rgba(4,25,55,.73) 48%,rgba(4,25,55,.18)),linear-gradient(0deg,rgba(3,18,42,.55),transparent 65%)}
+.install-website-copy{max-width:620px;padding:34px}
+.install-website-copy>span{color:#f1ca6b;font-size:10px;font-weight:bold;letter-spacing:1.8px}
+.install-website-copy h2{margin:10px 0;color:white;font:700 clamp(27px,4vw,43px)/1.15 Georgia,serif}
+.install-website-copy p{max-width:480px;color:#e3eaf5;font-size:13px;line-height:1.8}
+.install-platform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.install-platform-card{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:start;gap:14px;padding:22px;border:1px solid rgba(213,163,44,.34);border-radius:18px;background:linear-gradient(145deg,rgba(14,54,104,.96),rgba(5,27,57,.98));box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.install-platform-icon{display:grid;width:50px;height:50px;place-items:center;border:1px solid rgba(241,202,107,.4);border-radius:15px;background:rgba(241,202,107,.12);color:#f1ca6b}
+.install-platform-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.install-platform-copy>span{color:#f1ca6b;font-size:9px;font-weight:bold;letter-spacing:1.5px}
+.install-platform-copy h2{margin:4px 0 7px;color:white;font:700 18px Georgia,serif}
+.install-platform-copy p{color:#cbd8ea;font-size:12px;line-height:1.7}
+.install-platform-button{grid-column:1/-1;width:100%;justify-content:center;min-height:45px}
+.install-guide-backdrop{position:fixed;z-index:9998;inset:0;display:grid;place-items:center;padding:18px;background:rgba(1,11,26,.78);backdrop-filter:blur(7px)}
+.install-guide-backdrop[hidden]{display:none}
+.install-guide-panel{position:relative;width:min(440px,100%);padding:28px;border:1px solid rgba(213,163,44,.55);border-radius:20px;background:linear-gradient(145deg,#0d3970,#041a37);color:white;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.install-guide-close{position:absolute;top:13px;right:14px;border:0;background:transparent;color:#dce7f5;font-size:24px}
+.install-guide-kicker{margin-bottom:8px;color:#f1ca6b;font-size:9px;font-weight:bold;letter-spacing:1.5px}
+.install-guide-panel h2{margin:0 28px 14px 0;color:white;font:700 22px Georgia,serif}
+.install-guide-panel ol{padding-left:22px;color:#e0e9f5;font-size:13px;line-height:1.9}
+.install-guide-panel li{padding-left:4px}
+.install-guide-done{width:100%;justify-content:center;margin-top:17px}
+@media(max-width:700px){
+ .install-app-page{padding:34px 0 48px}
+ .install-website-hero{min-height:300px}
+ .install-website-copy{padding:24px}
+ .install-platform-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .install-platform-card{padding:18px}
+}
+html[dir=rtl] body{direction:rtl}
+html[dir=rtl] .install-page-heading,html[dir=rtl] .install-website-copy{text-align:right}
+html[dir=rtl] .install-guide-panel{text-align:right}
+html[dir=rtl] .install-guide-panel h2{margin-right:0;margin-left:28px}
+html[dir=rtl] .install-guide-panel ol{padding-left:0;padding-right:22px}
+html[dir=rtl] .install-guide-panel li{padding-left:0;padding-right:4px}
+html[dir=rtl] .site-language-menu{right:auto;left:0}
+</style>
+</head>
+
+<body>
+
+<!-- MOBILE BOTTOM NAVIGATION (EMOJIS) -->
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Application navigation">
+ <button data-page="appFeed" onclick="showPage('appFeed',this)" class="active"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Fil</span></button>
+ <button data-page="appHomework" onclick="showPage('appHomework',this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8m-8 4h8"/></svg><span>Devoirs</span></button>
+ <button data-page="appSchedule" onclick="showPage('appSchedule',this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>Emploi</span></button>
+ <button data-page="appProfile" onclick="showPage('appProfile',this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span></button>
+</nav>
+
+<!-- GLOBAL MODAL -->
+<div class="modal-overlay" id="globalModal">
+ <div class="modal-card">
+  <div class="modal-top">
+   <h3 id="modalTitle" style="color:var(--gold);font-family:Georgia,serif;">Information Officielle</h3>
+   <button onclick="closeModal()" style="background:transparent;border:0;color:white;font-size:18px;">✕</button>
+  </div>
+  <div class="modal-body" id="modalBodyContent"></div>
+ </div>
+</div>
+
+<header>
+<div class="container nav">
+ <div class="logo" onclick="showPage('home')">
+  <img src="./Kselam-xxx.png" alt="K.SELMA Logo">
+  <div>
+   <h2>K.SELMA</h2>
+   <small>ÉTABLISSEMENT PRIVÉ</small>
+  </div>
+ </div>
+
+ <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-controls="navigation" aria-expanded="false">☰</button>
+
+ <nav class="nav-links" id="navigation">
+  <!-- Public Navigation -->
+  <div id="publicNav" style="display:flex;gap:5px;align-items:center;">
+   <button class="active" onclick="showPage('home',this)">Accueil</button>
+   <button onclick="showPage('about',this)">À Propos</button>
+   <button onclick="showPage('cycles',this)">Niveaux & Programmes</button>
+   <button onclick="showPage('contact',this)">Contact & Map</button>
+   <button onclick="showPage('installApp',this)" class="install-nav-btn">Installer l’application</button>
+   <button onclick="showPage('login',this)" class="auth-btn">Connexion</button>
+   <button onclick="showPage('signup',this)" class="reg-btn">Créer un compte</button>
+  </div>
+
+  <!-- App Navigation -->
+  <div id="appNav" style="display:none;gap:5px;align-items:center;">
+   <button onclick="showPage('appFeed',this)" class="active">Fil d'actualité</button>
+   <button onclick="showPage('appHomework',this)">Homework</button>
+   <button onclick="showPage('appSchedule',this)">Emploi du temps</button>
+   <button onclick="showPage('appTeacherRoom',this)" id="teacherRoomNav" style="display:none;background:var(--gold);color:white;">Room Programme (Prof)</button>
+   <button onclick="showPage('appProfile',this)">Profil</button>
+   <button id="adminNavBtn" class="admin-only-btn" style="display:none;" onclick="showPage('adminPanel',this)">Admin Dashboard</button>
+   <button onclick="logout()" style="background:#b00020;color:white;">Déconnexion</button>
+  </div>
+ </nav>
+ <div class="site-language">
+  <button type="button" class="site-language-toggle" id="siteLanguageToggle" aria-label="Change language" aria-expanded="false" aria-controls="siteLanguageMenu" onclick="toggleSiteLanguageMenu()">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg>
+   <span id="siteLanguageCurrent">FR</span>
+  </button>
+  <div class="site-language-menu" id="siteLanguageMenu" hidden>
+   <button type="button" data-language="fr" onclick="setSiteLanguage('fr')">Français</button>
+   <button type="button" data-language="ar" onclick="setSiteLanguage('ar')">العربية</button>
+   <button type="button" data-language="en" onclick="setSiteLanguage('en')">English</button>
+  </div>
+ </div>
+</div>
+</header>
+
+<!-- ================= HOME PAGE ================= -->
+<main class="page active" id="home">
+<section class="hero">
+<div class="container hero-grid">
+ <div>
+  <span class="eyebrow">APPRENDRE · GRANDIR · RÉUSSIR</span>
+  <h1>K.SELMA</h1>
+  <h2>Établissement Privé d'Excellence</h2>
+  <p>
+   Fondé sur des valeurs de rigueur, d'innovation et d'épanouissement, l'établissement privé <strong>K.SELMA</strong> accompagne vos enfants du Primaire jusqu'au Lycée avec un encadrement pédagogique de haut niveau.
+  </p>
+  <button class="btn primary" onclick="showPage('cycles')">
+   <span>Explorer les niveaux</span>
+   <svg class="svg-icon" style="width:16px;height:16px" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+  </button>
+  <button class="btn white" onclick="showPage('contact')">Nous contacter</button>
+ </div>
+ <div class="hero-image">
+  <img src="./kselma-courtyard.png" alt="Cour de l'école K.SELMA">
+  <div class="image-caption">
+   <svg class="svg-icon" style="color:var(--gold);width:18px;height:18px" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+   <span>L'excellence éducative en Algérie</span>
+  </div>
+ </div>
+</div>
+</section>
+
+<div class="container">
+ <div class="wishes-banner">
+  <h3>Mot de la Direction & Vœux de Réussite</h3>
+  <p>L'établissement privé K.SELMA souhaite à l'ensemble de ses élèves une année scolaire pleine de succès, de persévérance et d'excellence. Le travail et la discipline sont les clés de votre avenir.</p>
+ </div>
+</div>
+
+<div class="container stats">
+<div class="stats-grid">
+ <div class="stat"><strong>+1500</strong><span>Élèves inscrits</span></div>
+ <div class="stat"><strong>+120</strong><span>Enseignants qualifiés</span></div>
+ <div class="stat"><strong>98%</strong><span>Taux de réussite (BEM/BAC)</span></div>
+ <div class="stat"><strong>03</strong><span>Cycles (Primaire, CEM, Lycée)</span></div>
+</div>
+</div>
+
+<section class="section container">
+ <div class="section-title">
+  <h2>Présentation Détaillée de l'Établissement</h2>
+  <div class="line"></div>
+  <p>Une institution moderne alliant tradition académique, discipline rigoureuse et outils numériques de pointe.</p>
+ </div>
+
+ <div class="about-box">
+  <div class="about-logo-card">
+   <img src="./Kselam-xxx.png" alt="Blason K.SELMA">
+   <h4 style="color:var(--navy);font-family:Georgia,serif;">ÉCOLE PRIVÉE K.SELMA</h4>
+   <p style="font-size:11px;color:var(--muted);margin-top:5px;">Agrément officiel du Ministère de l'Éducation Nationale</p>
+  </div>
+  <div class="about-text">
+   <h3>Notre Philosophie et Notre Mission</h3>
+   <p>
+    L'établissement privé <strong>K.SELMA</strong> se distingue par une approche pédagogique innovante qui place l'élève au cœur du processus d'apprentissage. Notre encadrement repose sur l'écoute, le suivi individualisé et l'inculcation des valeurs morales et républicaines.
+   </p>
+   <ul class="check-list">
+    <li>
+     <svg class="svg-icon" style="color:var(--gold);width:18px;height:18px" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+     <span>Programme national enrichi et modules de renforcement linguistique</span>
+    </li>
+    <li>
+     <svg class="svg-icon" style="color:var(--gold);width:18px;height:18px" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+     <span>Suivi rigoureux et communication permanente avec les familles</span>
+    </li>
+    <li>
+     <svg class="svg-icon" style="color:var(--gold);width:18px;height:18px" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+     <span>Activités culturelles, artistiques et sportives pour un développement complet</span>
+    </li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- ================= ABOUT PAGE ================= -->
+<section class="page" id="about">
+ <div class="page-header">
+  <div class="container">
+   <small>DÉCOUVRIR K.SELMA</small>
+   <h1>Notre Établissement en Profondeur</h1>
+   <p>Une infrastructure moderne, un corps professoral d'élite et une vision axée sur la réussite de chaque élève.</p>
+  </div>
+ </div>
+ <section class="section container">
+  <div class="grid-3">
+   <div class="card">
+    <div class="icon-box"><svg class="svg-icon-lg" viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg></div>
+    <div class="card-body"><h3>Infrastructures Modernes</h3><p>Salles spacieuses et climatisées, laboratoires scientifiques hautement équipés et bibliothèque fournie.</p></div>
+   </div>
+   <div class="card">
+    <div class="icon-box"><svg class="svg-icon-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+    <div class="card-body"><h3>Corps Enseignant d'Élite</h3><p>Des professeurs qualifiés, pédagogues et dévoués, assurant un suivi rigoureux.</p></div>
+   </div>
+   <div class="card">
+    <div class="icon-box"><svg class="svg-icon-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+    <div class="card-body"><h3>Plateforme Numérique</h3><p>Un espace de communication en temps réel reliant l'administration, les professeurs et les élèves.</p></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ================= CYCLES & LEVELS PAGE ================= -->
+<section class="page" id="cycles">
+ <div class="page-header">
+  <div class="container">
+   <small>ARCHITECTURE PÉDAGOGIQUE COMPLÈTE · DU PRIMAIRE AU BACCALAURÉAT</small>
+   <h1>Détails des Niveaux & Programmes</h1>
+   <p>Explorez l'ensemble de notre cursus scolaire : organisation des classes, programmes officiels enrichis, volumes horaires, filières du lycée et dispositifs de préparation aux examens nationaux (BEM & BAC).</p>
+  </div>
+ </div>
+
+ <section class="section container">
+  <div class="cycle-nav-bar">
+   <button class="cycle-jump-btn" onclick="document.getElementById('sec-primaire').scrollIntoView({behavior:'smooth'})">01 · Cycle Primaire (1AP – 5AP)</button>
+   <button class="cycle-jump-btn" onclick="document.getElementById('sec-cem').scrollIntoView({behavior:'smooth'})">02 · Collège CEM (1AM – 4AM)</button>
+   <button class="cycle-jump-btn" onclick="document.getElementById('sec-lycee').scrollIntoView({behavior:'smooth'})">03 · Lycée (1AS – 3AS / BAC)</button>
+  </div>
+
+  <div class="level-detail-card" id="sec-primaire">
+   <div class="level-header">
+    <div>
+     <span class="level-badge">CYCLE 01 · ENSEIGNEMENT PRIMAIRE</span>
+     <h2 style="font-family:Georgia,serif;color:var(--navy);font-size:30px;margin-top:10px;">Cycle Primaire (De 6 à 11 ans)</h2>
+     <p style="font-size:13px;color:var(--muted);margin-top:5px;">Construire des fondations intellectuelles solides, l'amour de la lecture et le trilinguisme dès le plus jeune âge.</p>
+    </div>
+    <div class="level-meta-box">
+     <strong>Effectif par classe :</strong> Maximum 20 élèves<br>
+     <strong>Horaires quotidiens :</strong> 08h00 – 16h15<br>
+     <strong>Sanction des études :</strong> Passage en 1AM
+    </div>
+   </div>
+
+   <div class="level-grid">
+    <div>
+     <h3 class="sub-block-title">Philosophie Pédagogique du Primaire</h3>
+     <p style="font-size:13px;line-height:1.85;color:#4a5568;margin-bottom:14px;">
+      À l'école <strong>K.SELMA</strong>, le cycle primaire est conçu comme un environnement bienveillant et stimulant où chaque enfant développe sa curiosité naturelle.
+     </p>
+     <h3 class="sub-block-title">Progression Détaillée par Niveau (1AP à 5AP)</h3>
+     <div class="level-years-detailed">
+      <div class="year-card-detailed"><span class="tag-age">6 – 7 ans</span><strong>1ère Année (1AP)</strong><p>Apprentissage de la lecture et écriture, calcul mental.</p></div>
+      <div class="year-card-detailed"><span class="tag-age">7 – 8 ans</span><strong>2ème Année (2AP)</strong><p>Consolidation de la lecture, grammaire simple.</p></div>
+      <div class="year-card-detailed"><span class="tag-age">8 – 9 ans</span><strong>3ème Année (3AP)</strong><p>Introduction des programmes de Français et d'Anglais.</p></div>
+      <div class="year-card-detailed"><span class="tag-age">9 – 10 ans</span><strong>4ème Année (4AP)</strong><p>Maîtrise de la rédaction et géométrie.</p></div>
+      <div class="year-card-detailed" style="border-color:var(--gold);background:#fffdf5;"><span class="tag-age" style="background:var(--gold);color:white;">5AP · Fin de cycle</span><strong>5ème Année (5AP)</strong><p>Synthèse générale et préparation à l'entrée au CEM.</p></div>
+     </div>
+    </div>
+    <div>
+     <div style="background:#f8faff;padding:24px;border-radius:16px;border:1px solid var(--border);">
+      <h4 style="font-family:Georgia,serif;color:var(--navy);font-size:17px;margin-bottom:10px;">Matières Enseignées</h4>
+      <table class="program-table">
+       <tr><th>Domaine / Matière</th><th>Objectifs</th></tr>
+       <tr><td><strong>Langue Arabe</strong></td><td>Grammaire et expression.</td></tr>
+       <tr><td><strong>Langue Française</strong></td><td>Communication et phonétique.</td></tr>
+       <tr><td><strong>Langue Anglaise</strong></td><td>Vocabulaire oral de base.</td></tr>
+       <tr><td><strong>Mathématiques</strong></td><td>Arithmétique et géométrie.</td></tr>
+      </table>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="level-detail-card gold-top" id="sec-cem">
+   <div class="level-header">
+    <div>
+     <span class="level-badge gold-bg">CYCLE 02 · ENSEIGNEMENT MOYEN (CEM)</span>
+     <h2 style="font-family:Georgia,serif;color:var(--navy);font-size:30px;margin-top:10px;">Collège — CEM (De 11 à 15 ans)</h2>
+     <p style="font-size:13px;color:var(--muted);margin-top:5px;">Structurer la pensée scientifique et excellence au BEM.</p>
+    </div>
+    <div class="level-meta-box">
+     <strong>Effectif par classe :</strong> Maximum 22 élèves<br>
+     <strong>Diplôme :</strong> Brevet d'Enseignement Moyen (BEM)
+    </div>
+   </div>
+
+   <div class="level-grid">
+    <div>
+     <h3 class="sub-block-title">Encadrement au Collège</h3>
+     <p style="font-size:13px;line-height:1.85;color:#4a5568;margin-bottom:14px;">Chaque matière est enseignée par un professeur spécialisé avec des Travaux Pratiques (TP).</p>
+     <div class="level-years-detailed">
+      <div class="year-card-detailed"><strong>1AM</strong><p>Initiation Sciences Physiques et SVT.</p></div>
+      <div class="year-card-detailed"><strong>2AM</strong><p>Approfondissement algèbre.</p></div>
+      <div class="year-card-detailed"><strong>3AM</strong><p>Recherche documentaire.</p></div>
+      <div class="year-card-detailed" style="border-color:var(--gold);background:#fffdf5;"><strong>4AM · BEM</strong><p>Programme intensif et examens blancs.</p></div>
+     </div>
+    </div>
+    <div>
+     <div style="background:#f8faff;padding:24px;border-radius:16px;border:1px solid var(--border);">
+      <h4 style="font-family:Georgia,serif;color:var(--navy);font-size:17px;margin-bottom:10px;">Coefficients BEM</h4>
+      <table class="program-table">
+       <tr><th>Matière</th><th>Coeff.</th></tr>
+       <tr><td>Arabe</td><td><strong>5</strong></td></tr>
+       <tr><td>Mathématiques</td><td><strong>4</strong></td></tr>
+       <tr><td>Français / Anglais</td><td><strong>3 / 2</strong></td></tr>
+       <tr><td>Sciences</td><td><strong>4</strong></td></tr>
+      </table>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="level-detail-card" id="sec-lycee">
+   <div class="level-header">
+    <div>
+     <span class="level-badge">CYCLE 03 · LYCÉE</span>
+     <h2 style="font-family:Georgia,serif;color:var(--navy);font-size:30px;margin-top:10px;">Lycée — Préparation au Baccalauréat</h2>
+     <p style="font-size:13px;color:var(--muted);margin-top:5px;">Spécialisation académique de haut niveau et tremplin vers l'université.</p>
+    </div>
+    <div class="level-meta-box">
+     <strong>Diplôme :</strong> Baccalauréat (BAC)<br>
+     <strong>Taux de réussite :</strong> 98%
+    </div>
+   </div>
+
+   <div class="level-grid">
+    <div>
+     <h3 class="sub-block-title">Filières (1AS & 2AS & 3AS)</h3>
+     <div class="filiere-grid">
+      <div class="filiere-box gold-border"><h5>Sciences Expérimentales</h5><p>SVT, Physique, Maths.</p></div>
+      <div class="filiere-box"><h5>Mathématiques</h5><p>Maths et Physique avancées.</p></div>
+      <div class="filiere-box"><h5>Gestion & Économie</h5><p>Comptabilité et Économie.</p></div>
+      <div class="filiere-box gold-border"><h5>Lettres & Langues</h5><p>Multilinguisme et philosophie.</p></div>
+     </div>
+    </div>
+    <div>
+     <div style="background:#f8faff;padding:24px;border-radius:16px;border:1px solid var(--border);">
+      <h4 style="font-family:Georgia,serif;color:var(--navy);font-size:17px;margin-bottom:10px;">Engagements K.SELMA</h4>
+      <ul style="font-size:12.5px;line-height:1.8;color:#4a5568;padding-left:18px;">
+       <li>Devoirs surveillés type BAC hebdomadaires.</li>
+       <li>Soutien intensif sur mesure.</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ================= CONTACT PAGE ================= -->
+<section class="page" id="contact">
+ <div class="page-header">
+  <div class="container">
+   <small>RESTONS EN CONTACT</small>
+   <h1>Contact & Localisation</h1>
+  </div>
+ </div>
+ <section class="section container">
+  <div class="contact-grid">
+   <div class="contact-info-card">
+    <h3>École Privée K.SELMA</h3>
+    <div class="contact-item"><div class="icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div><div><h4>Adresse</h4><p>Cité Abane Ramdane (ex. Cité française), 'Aïn Benian, Algeria, 16018 Aïn Bénian</p></div></div>
+    <div class="contact-item"><div class="icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M20.5 11.6a8.3 8.3 0 0 1-12.4 7.2L3 20l1.3-4.4a8.3 8.3 0 1 1 16.2-4Z"></path><path d="M8.2 7.5c.3-.5.6-.6.9-.5l1 .2c.2.1.3.2.4.5l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.6.9 1.4 1.6 2.4 2 .3.1.5.1.7-.1l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.3.3.6-.1.8-.5 1.4-1.2 1.7-1 .4-2.4-.1-4-1.3-1.6-1.2-2.8-2.8-3.3-4.1-.5-1.3-.1-2 .2-2.6Z"></path></svg></div><div><h4>WhatsApp</h4><p><a href="https://wa.me/213553626000" target="_blank" rel="noopener noreferrer">0553 62 60 00</a></p></div></div>
+    <div class="contact-item"><div class="icon"><svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></div><div><h4>Email</h4><p><a href="mailto:etablissementselma@gmail.com">etablissementselma@gmail.com</a></p></div></div>
+   </div>
+   <div class="contact-social-box">
+    <h3>Contactez-nous</h3>
+    <p>Choisissez votre moyen de contact préféré.</p>
+    <div class="contact-social-actions">
+     <a class="btn gold" href="https://wa.me/213553626000" target="_blank" rel="noopener noreferrer"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.3 8.3 0 0 1-12.4 7.2L3 20l1.3-4.4a8.3 8.3 0 1 1 16.2-4Z"></path><path d="M8.2 7.5c.3-.5.6-.6.9-.5l1 .2c.2.1.3.2.4.5l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.6.9 1.4 1.6 2.4 2 .3.1.5.1.7-.1l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.3.3.6-.1.8-.5 1.4-1.2 1.7-1 .4-2.4-.1-4-1.3-1.6-1.2-2.8-2.8-3.3-4.1-.5-1.3-.1-2 .2-2.6Z"></path></svg><span>WhatsApp · 0553 62 60 00</span></a>
+     <a class="btn primary" href="https://www.facebook.com/p/%25C3%2589tablissement-Scolaire-Selma-100063945798110/?locale=fr_FR" target="_blank" rel="noopener noreferrer"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.7-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5V10H6.7v3h2.8v8h3.7Z" fill="currentColor" stroke="none"></path></svg><span>Facebook</span></a>
+    </div>
+   </div>
+  </div>
+  <a class="map-frame" href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.bing.com%2Fmaps%2Fdefault.aspx%3Fv%3D2%26pc%3DFACEBK%26mid%3D8100%26where1%3D36.80237%252C%25202.92579%26FORM%3DFBKPL1%26name%3DCit%25C3%25A9%2520Abane%2520Ramdane%2520(ex.%2520Cit%25C3%25A9%2520fran%25C3%25A7aise)%252C%2520%27A%25C3%25AFn%2520Benian%252C%2520Algeria%252C%252016018%2520A%25C3%25AFn%2520B%25C3%25A9nian%26mkt%3Dfr-FR%26fbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETBaeTNaRjVzT0dOVXhKUEdNc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHxmLn2JQYYA0xhHV43ZqbXVQ2WrILo7Ac7qdDgpE6rOWYVFWc60oiH15SLV__aem_DCI6atP09rA53QBGGI0OmQ&amp;h=AUA_hAWzViRX43iueLQ05PMd6J0dueRnhFyhhLiNAVZwxlhoaVJ8DHrKNZXrtiaoR1RVPVbq_jawoHOEx2Em7xKsp1tRX6DpWDClXdlxhTFilyY2W9J9_S3oTmOFYryzMIcv" target="_blank" rel="noopener noreferrer" aria-label="Open map for Cité Abane Ramdane in Aïn Benian">
+   <svg viewBox="0 0 1200 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%;display:block;border-radius:16px;overflow:hidden">
+    <rect width="1200" height="350" fill="#eaf0e8"></rect>
+    <path d="M-20 280 250 210 430 260 630 190 840 235 1220 105M100-20 260 120 430 90 590 175 760 130 930 215 1100 180 1220 260M-20 65 210 115 380 35 560 100 760 35 950 110 1220 45" fill="none" stroke="#fff" stroke-width="24"></path>
+    <path d="M-20 280 250 210 430 260 630 190 840 235 1220 105M100-20 260 120 430 90 590 175 760 130 930 215 1100 180 1220 260M-20 65 210 115 380 35 560 100 760 35 950 110 1220 45" fill="none" stroke="#d4b96c" stroke-width="3"></path>
+    <g fill="#c6d9c2"><rect x="60" y="140" width="120" height="52" rx="8"></rect><rect x="350" y="105" width="145" height="42" rx="8"></rect><rect x="680" y="65" width="130" height="48" rx="8"></rect><rect x="930" y="260" width="150" height="46" rx="8"></rect></g>
+    <g fill="#a5c5a0"><circle cx="210" cy="275" r="34"></circle><circle cx="570" cy="285" r="24"></circle><circle cx="855" cy="165" r="32"></circle><circle cx="1080" cy="78" r="25"></circle></g>
+    <g transform="translate(602 135)">
+     <path d="M0 0c-27 0-48 21-48 48 0 36 48 87 48 87s48-51 48-87C48 21 27 0 0 0Z" fill="#b68a24"></path>
+     <circle cy="47" r="16" fill="#fff"></circle>
+    </g>
+    <rect x="650" y="170" width="225" height="45" rx="10" fill="#fff" opacity=".96"></rect>
+    <text x="668" y="199" fill="#172b4d" font-family="Arial,sans-serif" font-size="19" font-weight="700">École Privée K.SELMA · Aïn Benian</text>
+   </svg>
+   <span class="map-frame-link-label">Voir sur Bing Maps ↗</span>
+  </a>
+ </section>
+</section>
+
+<!-- ================= APP INSTALL PAGE ================= -->
+<section class="page install-app-page" id="installApp">
+ <div class="container">
+  <div class="install-page-heading">
+   <span>APPLICATION K.SELMA</span>
+   <h1>Installez l’application K.SELMA</h1>
+   <p>Votre espace scolaire et votre communauté, toujours à portée de main.</p>
+  </div>
+  <div class="install-website-hero">
+   <img src="./kselma-courtyard.png" alt="Établissement Privé K.SELMA" loading="lazy">
+   <div class="install-website-shade"></div>
+   <div class="install-website-copy">
+    <span>ÉTABLISSEMENT PRIVÉ K.SELMA</span>
+    <h2>Votre école, toujours à portée de main.</h2>
+    <p>Accédez rapidement à votre espace scolaire depuis l’écran d’accueil.</p>
+   </div>
+  </div>
+  <div class="install-platform-grid">
+   <article class="install-platform-card">
+    <div class="install-platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"></rect><path d="M10 18.5h4"></path></svg></div>
+    <div class="install-platform-copy">
+     <span>ANDROID</span>
+     <h2>Installer sur Android</h2>
+     <p>Ajoutez K.SELMA à l’écran d’accueil avec Chrome.</p>
+    </div>
+    <button type="button" class="btn gold install-platform-button" onclick="installKselmaOnAndroid()">Installer l’application</button>
+   </article>
+   <article class="install-platform-card">
+    <div class="install-platform-icon ios" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M10 18.5h4"></path></svg></div>
+    <div class="install-platform-copy">
+     <span>IPHONE &amp; IPAD</span>
+     <h2>Installer sur iPhone ou iPad</h2>
+     <p>Utilisez le menu Partager de Safari pour ajouter l’application à l’écran d’accueil.</p>
+    </div>
+    <button type="button" class="btn gold install-platform-button" onclick="showInstallGuide('ios')">Voir les étapes iOS</button>
+   </article>
+  </div>
+ </div>
+ <div class="install-guide-backdrop" id="installGuide" hidden aria-hidden="true">
+  <section class="install-guide-panel" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+   <button type="button" class="install-guide-close" onclick="closeInstallGuide()" aria-label="Fermer">×</button>
+   <p class="install-guide-kicker">K.SELMA</p>
+   <h2 id="installGuideTitle"></h2>
+   <ol id="installGuideSteps"></ol>
+   <button type="button" class="btn gold install-guide-done" onclick="closeInstallGuide()">J’ai compris</button>
+  </section>
+ </div>
+</section>
+
+<!-- ================= LOGIN PAGE ================= -->
+<section class="page" id="login">
+ <div class="form-container">
+  <div style="text-align:center;margin-bottom:15px;">
+   <img src="./Kselam-xxx.png" style="width:65px;height:65px;" alt="Logo">
+  </div>
+  <h2 style="font-family:Georgia,serif;color:var(--navy);text-align:center;margin-bottom:15px;">Connexion</h2>
+  <div class="field"><label>Email</label><input type="email" id="loginEmail" placeholder="exemple@k.selma"></div>
+  <div class="field"><label>Mot de passe</label><input type="password" id="loginPass" placeholder="******"></div>
+  <button class="btn primary" style="width:100%;justify-content:center;" onclick="handleLogin()">Se connecter</button>
+  <div id="loginError" class="alert-msg alert-err"></div>
+ </div>
+</section>
+
+<!-- ================= SIGNUP PAGE ================= -->
+<section class="page" id="signup">
+ <div class="form-container">
+  <div style="text-align:center;margin-bottom:15px;">
+   <img src="./Kselam-xxx.png" style="width:65px;height:65px;" alt="Logo">
+  </div>
+  <h2 style="font-family:Georgia,serif;color:var(--navy);text-align:center;margin-bottom:15px;">Créer un Compte</h2>
+  <div class="field"><label>Nom Complet</label><input type="text" id="regName" placeholder="Nom et Prénom"></div>
+  <div class="field"><label>Email</label><input type="email" id="regEmail" placeholder="nom@kselma.dz"></div>
+  <div class="field"><label>Mot de passe</label><input type="password" id="regPass" placeholder="******"></div>
+  <div class="field">
+   <label>Type de compte</label>
+   <select id="regRole">
+    <option value="student">Élève</option>
+    <option value="teacher">Enseignant</option>
+   </select>
+   <small class="muted" style="display:block;margin-top:6px;font-size:10px;">Un code d'invitation créé par l'administrateur est nécessaire pour chaque type de compte.</small>
+  </div>
+  <div class="field">
+   <label>Niveau / Cycle</label>
+   <select id="regCycle">
+    <option value="Primaire">Primaire</option>
+    <option value="CEM">CEM</option>
+    <option value="Lycée">Lycée</option>
+   </select>
+  </div>
+  <div class="field"><label>Code d'invitation (Admin)</label><input type="text" id="regCode" placeholder="Ex: KSELMA-LYC-2026"></div>
+  <button class="btn gold" style="width:100%;justify-content:center;" onclick="handleSignup()">S'inscrire</button>
+  <div id="signupFeedback" class="alert-msg"></div>
+ </div>
+</section>
+
+<!-- ================= APP FEED (INSTAGRAM STYLE + UPLOAD IMAGE + STORIES) ================= -->
+<section class="page" id="appFeed">
+ <div class="insta-container">
+  <div class="stories-bar" id="storiesBar"></div>
+
+  <div class="form-box" style="margin-bottom:20px;">
+   <h4 style="font-family:Georgia,serif;color:var(--navy);margin-bottom:10px;">Partager une publication</h4>
+   <div class="field"><textarea id="postTextContent" rows="2" placeholder="Quoi de neuf aujourd'hui à K.SELMA ?"></textarea></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div style="flex:1;">
+     <label style="font-size:11px;color:var(--navy);font-weight:bold;display:block;margin-bottom:4px;">Joindre une photo (Caméra / Galerie)</label>
+     <input type="file" id="postImageFile" accept="image/*" style="font-size:11px;padding:6px;">
+    </div>
+    <button class="btn primary" onclick="createPost()">Publier</button>
+   </div>
+  </div>
+
+  <div id="postsFeedContainer"></div>
+ </div>
+</section>
+
+<!-- ================= APP HOMEWORK ================= -->
+<section class="page" id="appHomework">
+ <div class="insta-container">
+  <h2 style="font-family:Georgia,serif;color:var(--navy);margin-bottom:15px;">Devoirs & Exercices (Homework)</h2>
+  <div id="studentHomeworkList"></div>
+ </div>
+</section>
+
+<!-- ================= APP SCHEDULE ================= -->
+<section class="page" id="appSchedule">
+ <div class="insta-container">
+  <h2 style="font-family:Georgia,serif;color:var(--navy);margin-bottom:15px;">Emploi du temps de la classe</h2>
+  <div class="form-box">
+   <table class="schedule-table">
+    <tr><th>Jour</th><th>08:00 - 10:00</th><th>10:00 - 12:00</th><th>13:00 - 15:00</th></tr>
+    <tr><td><strong>Dimanche</strong></td><td>Mathématiques</td><td>Physique</td><td>Arabe</td></tr>
+    <tr><td><strong>Lundi</strong></td><td>Histoire-Géo</td><td>Anglais</td><td>Français</td></tr>
+    <tr><td><strong>Mardi</strong></td><td>Sciences (SVT)</td><td>Mathématiques</td><td>Islamique</td></tr>
+    <tr><td><strong>Mercredi</strong></td><td>Physique</td><td>Français</td><td>Informatique</td></tr>
+    <tr><td><strong>Jeudi</strong></td><td>Anglais</td><td>Civique</td><td>Sport</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- ================= TEACHER ROOM ================= -->
+<section class="page" id="appTeacherRoom">
+ <div class="insta-container">
+  <div class="form-box" style="border-top:5px solid var(--gold);margin-bottom:20px;">
+   <h2 style="font-family:Georgia,serif;color:var(--navy);margin-bottom:5px;">Room Professeur : Programme & Suivi</h2>
+   <p style="font-size:12px;color:var(--muted);">Espace dédié aux enseignants pour consigner les programmes pédagogiques et l'emploi du temps.</p>
+  </div>
+  <div class="room-box">
+   <h3 style="font-family:Georgia,serif;color:var(--navy);margin-bottom:10px;">Mon Planning d'Enseignement</h3>
+   <table class="schedule-table">
+    <tr><th>Classe / Niveau</th><th>Matière</th><th>Jour & Horaire</th><th>Salle</th></tr>
+    <tr><td><strong>1AS - Lycée</strong></td><td>Mathématiques</td><td>Dimanche 08:00 - 10:00</td><td>Salle 04</td></tr>
+    <tr><td><strong>3AS - Bac</strong></td><td>Mathématiques</td><td>Lundi 10:00 - 12:00</td><td>Amphi A</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- ================= PROFILE WITH SETTINGS & STORIES ================= -->
+<section class="page" id="appProfile">
+ <div class="insta-container">
+  <div class="form-box" style="margin-bottom:20px;">
+   <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+    <div id="profileAvatarBox" style="width:85px;height:85px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;overflow:hidden;flex-shrink:0;">U</div>
+    <div style="flex:1;">
+     <h3 id="profileNameDisplay" style="font-family:Georgia,serif;color:var(--navy);font-size:20px;">Nom</h3>
+     <p id="profileRoleDisplay" style="font-size:12px;color:var(--muted);margin-top:3px;"></p>
+     <p id="profileBioDisplay" style="font-size:12.5px;color:var(--text);margin-top:6px;font-style:italic;">Aucune bio pour le moment...</p>
+    </div>
+    <button class="btn white" onclick="openProfileSettingsModal()">⚙️ Paramètres</button>
+   </div>
+
+   <!-- USER STORIES ARCHIVE -->
+   <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:15px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+     <h4 style="font-family:Georgia,serif;color:var(--navy);font-size:15px;">Mes Stories Enregistrées</h4>
+     <button class="btn gold" style="padding:6px 12px;font-size:11px;" onclick="openAddStoryModal()">+ Ajouter une Story</button>
+    </div>
+    <div class="stories-bar" id="myProfileStoriesBar" style="margin-bottom:0;"></div>
+   </div>
+  </div>
+
+  <div class="form-box">
+   <div id="userInboxTables"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= ADMIN DASHBOARD (SECURITY THEME) ================= -->
+<section class="page" id="adminPanel">
+ <div class="admin-body-bg">
+  <div class="container" style="max-width:1150px;">
+   <div class="admin-card-sec" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+    <div>
+     <span style="color:var(--gold);font-weight:bold;font-size:11px;letter-spacing:1.5px;">PANEL DE SÉCURITÉ & PILOTAGE</span>
+     <h2 style="font-family:Georgia,serif;color:var(--navy);font-size:24px;margin-top:5px;">Dashboard Administratif</h2>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+     <button class="btn primary" onclick="openCodesModal()">🔑 Gérer & Générer les Codes</button>
+     <button class="btn gold" onclick="openBroadcastModal()">📢 Diffusion Ciblée</button>
+    </div>
+   </div>
+
+   <div class="admin-card-sec">
+    <div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:15px;">
+     <strong style="font-size:12px;color:var(--navy);">Filtrer par Cycle :</strong>
+     <select id="adminFilterCycle" onchange="renderAdminUsersTable()" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);font-size:12px;">
+      <option value="ALL">Tous les niveaux</option>
+      <option value="PRIMAIRE">Primaire</option>
+      <option value="CEM">CEM</option>
+      <option value="LYCEE">Lycée</option>
+     </select>
+     <strong style="font-size:12px;color:var(--navy);">Rôle :</strong>
+     <select id="adminFilterRole" onchange="renderAdminUsersTable()" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);font-size:12px;">
+      <option value="ALL">Tous les rôles</option>
+      <option value="STUDENT">Étudiants</option>
+      <option value="TEACHER">Enseignants</option>
+     </select>
+    </div>
+
+    <h3 style="font-family:Georgia,serif;color:var(--navy);font-size:16px;margin-bottom:10px;">Liste des Utilisateurs Inscrits (Double Clic sur une ligne pour éditer ou envoyer un tableau)</h3>
+    <div style="overflow-x:auto;">
+     <table class="admin-table">
+      <tr>
+       <th>Avatar</th>
+       <th>Nom Complet</th>
+       <th>Email</th>
+       <th>Rôle</th>
+       <th>Cycle</th>
+       <th>Statut</th>
+      </tr>
+      <tbody id="adminUsersTableBody"></tbody>
+     </table>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+<div class="container">
+ <div class="footer-grid">
+  <div>
+   <img class="footer-logo" src="./Kselam-xxx.png" alt="Logo K.SELMA">
+   <h3 style="margin-top:12px;font-family:Georgia,serif;color:white;">K.SELMA</h3>
+   <p>Établissement Privé d'Excellence.<br>Primaire · CEM · Lycée</p>
+  </div>
+  <div class="footer-col">
+   <h3>Navigation</h3>
+   <a onclick="showPage('home')">Accueil</a>
+   <a onclick="showPage('about')">À Propos</a>
+   <a onclick="showPage('cycles')">Niveaux & Programmes</a>
+   <a onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="footer-col">
+   <h3>Espace Numérique</h3>
+   <a onclick="showPage('login')">Connexion</a>
+   <a onclick="showPage('signup')">Créer un compte</a>
+  </div>
+  <div class="footer-col">
+   <h3>Contact Rapide</h3>
+   <p><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Cité Abane Ramdane, 'Aïn Benian, Algeria</span></p>
+   <p><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.3 8.3 0 0 1-12.4 7.2L3 20l1.3-4.4a8.3 8.3 0 1 1 16.2-4Z"></path><path d="M8.2 7.5c.3-.5.6-.6.9-.5l1 .2c.2.1.3.2.4.5l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.6.9 1.4 1.6 2.4 2 .3.1.5.1.7-.1l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.3.3.6-.1.8-.5 1.4-1.2 1.7-1 .4-2.4-.1-4-1.3-1.6-1.2-2.8-2.8-3.3-4.1-.5-1.3-.1-2 .2-2.6Z"></path></svg><a href="https://wa.me/213553626000" target="_blank" rel="noopener noreferrer">0553 62 60 00</a></p>
+   <p><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><a href="mailto:etablissementselma@gmail.com">etablissementselma@gmail.com</a></p>
+  </div>
+ </div>
+ <div class="copyright">
+  <span>© 2026 Établissement Privé K.SELMA. Tous droits réservés.</span>
+  <span>Apprendre · Grandir · Réussir</span>
+ </div>
+</div>
+</footer>
+
+<script>
+let localInstallPrompt = null;
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ localInstallPrompt=event;
+});
+window.addEventListener('appinstalled',()=>{localInstallPrompt=null;});
+async function installKselmaOnAndroid(){
+ try{
+  if(localInstallPrompt){
+   const prompt=localInstallPrompt;
+   localInstallPrompt=null;
+   await prompt.prompt();
+   const result=await prompt.userChoice;
+   if(result.outcome==='accepted') return;
+  }else if(window.parent!==window&&typeof window.parent.installKselmaApp==='function'){
+   if(await window.parent.installKselmaApp()) return;
+  }
+ }catch(error){console.error('Could not start app installation:',error);}
+ showInstallGuide('android');
+}
+function showInstallGuide(platform){
+ const title=document.getElementById('installGuideTitle');
+ const steps=document.getElementById('installGuideSteps');
+ const guide=document.getElementById('installGuide');
+ const instructions=platform==='ios'
+  ? ['Ouvrez cette page dans Safari.','Touchez le bouton Partager.','Choisissez « Sur l’écran d’accueil », puis touchez « Ajouter ».']
+  : ['Ouvrez cette page dans Chrome.','Touchez le menu à trois points en haut à droite.','Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».'];
+ title.textContent=platform==='ios'?'Installation sur iPhone ou iPad':'Installation sur Android';
+ steps.replaceChildren(...instructions.map(text=>{const item=document.createElement('li');item.textContent=text;return item;}));
+ guide.hidden=false;
+ guide.setAttribute('aria-hidden','false');
+ guide.querySelector('.install-guide-done').focus();
+}
+function closeInstallGuide(){
+ const guide=document.getElementById('installGuide');
+ guide.hidden=true;
+ guide.setAttribute('aria-hidden','true');
+}
+document.getElementById('installGuide').addEventListener('click',event=>{
+ if(event.target.id==='installGuide') closeInstallGuide();
+});
+function showPage(id, button) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+  const isAppPage = id.startsWith('app');
+  document.body.classList.toggle('app-view', isAppPage);
+  document.getElementById('mobileBottomNav').classList.toggle('visible', isAppPage);
+  document.querySelectorAll('#publicNav button').forEach(b => b.classList.remove('active'));
+  if (button && button.closest('#publicNav')) button.classList.add('active');
+  document.querySelectorAll('#mobileBottomNav button').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  closeMenu();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeMenu(){
+  document.getElementById('navigation').classList.remove('open');
+  document.querySelector('.menu-btn').setAttribute('aria-expanded','false');
+}
+function toggleMenu(){
+  const open=document.getElementById('navigation').classList.toggle('open');
+  document.querySelector('.menu-btn').setAttribute('aria-expanded',String(open));
+}
+document.addEventListener('click',event=>{
+  if(document.getElementById('navigation').classList.contains('open')&&!event.target.closest('#navigation')&&!event.target.closest('.menu-btn')) closeMenu();
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeMenu();closeInstallGuide();}});
+window.addEventListener('resize',()=>{if(window.innerWidth>850) closeMenu();});
+async function handleLogin(){
+  const error=document.getElementById('loginError');
+  error.style.display='none';
+  try {
+    const response=await fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPass').value})});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||'Email ou mot de passe incorrect.');
+    window.parent.postMessage({type:'kselma-login-complete'},window.location.origin);
+  } catch(err) {error.textContent=err.message;error.style.display='block';}
+}
+async function handleSignup(){
+  const feedback=document.getElementById('signupFeedback');
+  const email=document.getElementById('regEmail').value.trim();
+  feedback.style.display='block'; feedback.className='alert-msg alert-err';
+  try {
+    const response=await fetch('/api/register',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('regName').value.trim(),email,password:document.getElementById('regPass').value,role:document.getElementById('regRole').value,schoolLevel:document.getElementById('regCycle').value,code:document.getElementById('regCode').value.trim()})});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||'Impossible de créer le compte.');
+    feedback.className='alert-msg alert-ok'; feedback.textContent='Compte créé. Connectez-vous avec votre email et votre mot de passe.';
+    document.getElementById('loginEmail').value=email;
+    window.setTimeout(()=>showPage('login'),900);
+  } catch(error) {feedback.textContent=error.message;}
+}
+window.addEventListener('message',event=>{
+  if(event.source!==window.parent||event.origin!==window.location.origin) return;
+  if(event.data?.type==='kselma-logout-complete') showPage('home');
+});
+const pageParams=new URLSearchParams(window.location.search);
+if(pageParams.get('mode')==='app') document.body.classList.add('app-launch');
+const initialPage=pageParams.get('page');
+if(['login','signup'].includes(initialPage)) showPage(initialPage);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+data/
+*.cap
+*.log
+npm-debug.log*
