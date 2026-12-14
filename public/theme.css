@@ -468,7 +468,7 @@ body {
   padding: 6px 8px 6px 11px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: #f7f9fd;
+  background: #c9d2e5;
   color: #41516d;
   font-size: 10px;
 }
@@ -494,7 +494,7 @@ body {
   padding: 7px 9px;
   border-radius: 8px;
   color: #173b79;
-  background: #fff5d5;
+  background: #011151;
   font-size: 10px;
   overflow-wrap: anywhere;
 }
@@ -805,13 +805,12 @@ body {
 
 .work-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 14px;
 }
 
 .work-metric,
-.work-chart-card,
 .work-tool-card,
 .settings-card {
   padding: 18px;
@@ -835,53 +834,9 @@ body {
   font-size: 27px;
 }
 
-.work-section-heading,
-.work-section-heading h2 {
-  margin: 0;
-}
-
-.work-section-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.work-section-heading h2,
 .work-tool-card h2,
 .settings-card h2 {
   font: 700 14px Manrope, sans-serif;
-}
-
-.work-chart-card {
-  margin-bottom: 14px;
-}
-
-.activity-chart {
-  display: block;
-  width: 100%;
-  height: auto;
-  color: #2471d6;
-  overflow: visible;
-}
-
-.activity-chart .chart-gridline {
-  fill: none;
-  stroke: #e9eef6;
-  stroke-width: 1;
-}
-
-.activity-chart circle {
-  fill: #fff;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-.activity-chart-labels {
-  display: flex;
-  justify-content: space-between;
-  color: #8994a5;
-  font-size: 9px;
 }
 
 .work-tools-grid {
@@ -1173,12 +1128,11 @@ body {
   }
 
   .work-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
   }
 
   .work-metric,
-  .work-chart-card,
   .work-tool-card,
   .settings-card {
     padding: 12px;
@@ -1307,6 +1261,21 @@ body {
     background: rgba(255, 255, 255, .34);
   }
 
+  .conversation-pane .message-attachment-preview {
+    padding: 8px 14px 0;
+    background: var(--blue);
+  }
+
+  .conversation-pane .message-attachment-preview .attachment-chip {
+    border-color: rgba(255, 255, 255, .22);
+    background: #194b9e;
+    color: #ffffff;
+  }
+
+  .conversation-pane .message-attachment-preview .attachment-chip button {
+    color: #0c033f;
+  }
+
   .conversation-pane .message-compose {
     position: sticky;
     bottom: 0;
@@ -1317,9 +1286,9 @@ body {
     min-height: 60px;
     margin: 8px 12px calc(8px + env(safe-area-inset-bottom));
     padding: 8px;
-    border: 1px solid rgba(255, 255, 255, .76);
+    border: 1px solid rgba(255, 255, 255, .22);
     border-radius: 30px;
-    background: rgba(255, 255, 255, .68);
+    background: var(--blue);
     box-shadow: 0 8px 26px rgba(9, 38, 84, .14);
     backdrop-filter: blur(22px) saturate(180%);
     -webkit-backdrop-filter: blur(22px) saturate(180%);
@@ -1332,7 +1301,7 @@ body {
     padding: 10px 14px;
     border-radius: 22px;
     border: 1px solid rgba(18, 56, 117, .12);
-    background: rgba(255, 255, 255, .7);
+    background: rgb(2, 26, 71);
   }
 
   .conversation-pane .attach-button {
@@ -1341,13 +1310,13 @@ body {
     height: 40px;
     color: #123875;
     border: 1px solid rgba(18, 56, 117, .14);
-    background: rgba(255, 255, 255, .62);
+    background: rgb(20, 3, 96);
   }
 
   .conversation-pane .message-compose button[type="submit"] {
     flex: 0 0 auto;
     padding: 11px 15px;
-    color: #fff;
+    color: #010b4d;
     background: #1877f2;
     border: 0;
     border-radius: 22px;

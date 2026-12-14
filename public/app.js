@@ -12,7 +12,7 @@ const state = {
   user: null, room: "home", schoolTab: "calendar",
   language: readPreference("kselma-language", supportedLanguages, "en"),
   theme: readPreference("kselma-theme", ["light", "dark"], "light"),
-  profileId: null, activeConversation: null, selectedAdmin: null, draftProgram: null,
+  profileId: null, activeConversation: null, selectedAdmin: null, draftProgram: null, programSender: "admin",
   messageAttachment: null, poll: null, presenceTimer: null, workTimer: null, openComments: new Set()
 };
 let deferredInstallPrompt = null;
@@ -35,34 +35,64 @@ const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (char) => (
 const translations = {
   fr: {
     "YOUR SCHOOL COMMUNITY":"VOTRE COMMUNAUTÉ SCOLAIRE","WELCOME BACK":"BON RETOUR","School life,":"La vie scolaire,","closer together.":"plus proches.","Sign in to your portal":"Connectez-vous à votre espace","Pick up right where your classes and community are.":"Retrouvez vos cours et votre communauté.","Username":"Nom d’utilisateur","Password":"Mot de passe","Enter your username":"Saisissez votre nom d’utilisateur","Enter your password":"Saisissez votre mot de passe","Sign in":"Se connecter","A thoughtful digital campus, built for K.SELMA Private School.":"Un campus numérique pensé pour l’école privée K.SELMA.",
-    "Home":"Accueil","Create post":"Créer une publication","Notifications":"Notifications","Explore":"Découvrir","My program":"Mon programme","Messages":"Messages","Work":"Espace admin","Settings":"Paramètres","Profile":"Profil","School tools":"Outils scolaires",
+    "Home":"Accueil","Create post":"Créer une publication","Notifications":"Notifications","Explore":"Découvrir","My program":"Mon programme","Files":"Fichiers","Teacher library":"Bibliothèque enseignant","Messages":"Messages","Work":"Espace admin","Settings":"Paramètres","Profile":"Profil","School tools":"Outils scolaires",
+    "Group management":"Gestion des groupes",
     "Your story":"Votre story","Add a story":"Ajouter une story","View your story":"Voir votre story","Add another story":"Ajouter une autre story","Share a story":"Partager une story","Add a photo or short video":"Ajouter une photo ou une courte vidéo","Caption":"Légende","Add a little note…":"Ajouter une note…","Share story":"Partager la story","Stories are visible to your school level and expire after 24 hours.":"Les stories sont visibles par votre niveau scolaire et expirent après 24 heures.","Your story is live for 24 hours.":"Votre story est publiée pour 24 heures.",
     "Find your people":"Rencontrez votre communauté","Discover classmates and connect within your school community.":"Découvrez vos camarades et échangez avec votre communauté scolaire.","Search names or usernames…":"Rechercher un nom ou un identifiant…","No accounts found":"Aucun compte trouvé","Try another name or username.":"Essayez un autre nom ou identifiant.","Profile":"Profil","Message":"Message",
     "PROGRAM ROOM":"ESPACE PROGRAMME","Your personal timetables and school documents, all in one place.":"Vos emplois du temps et documents scolaires réunis au même endroit.","Documents assigned to your account.":"Documents attribués à votre compte.","No programs sent yet":"Aucun programme envoyé","Your program room is ready":"Votre espace programme est prêt","When your school shares a timetable with you, it will appear here.":"Les emplois du temps partagés par l’école apparaîtront ici.","Open ↗":"Ouvrir ↗","Download":"Télécharger",
     "School tools":"Outils scolaires","K.SELMA ACADEMICS":"ESPACE SCOLAIRE","Keep school dates, assignments, grades, and attendance in one place.":"Retrouvez les dates, devoirs, notes et présences au même endroit.","Calendar":"Calendrier","Assignments":"Devoirs","Grades":"Notes","Attendance":"Présences","No upcoming events":"Aucun événement à venir","School events and important dates will appear here.":"Les événements et dates importantes apparaîtront ici.","Add a calendar event":"Ajouter un événement","Event title":"Titre de l’événement","Details":"Détails","Date":"Date","School level":"Niveau scolaire","Start time":"Heure de début","End time":"Heure de fin","Add event":"Ajouter l’événement","All day":"Toute la journée","All school levels":"Tous les niveaux","No assignments yet":"Aucun devoir pour le moment","New assignments and due dates will show up here.":"Les nouveaux devoirs et leurs échéances apparaîtront ici.","Add an assignment":"Ajouter un devoir","Title":"Titre","Instructions":"Consignes","Due date":"Date limite","Add assignment":"Ajouter le devoir","No grades recorded":"Aucune note enregistrée","Your assessment results will appear here.":"Vos résultats apparaîtront ici.","Record a grade":"Enregistrer une note","Student":"Élève","Select a student":"Choisir un élève","Subject":"Matière","Assessment":"Évaluation","Score":"Note","Maximum score":"Note maximale","Assessment date":"Date de l’évaluation","Save grade":"Enregistrer la note","No active student accounts are available in your school scope.":"Aucun compte élève actif n’est disponible pour votre niveau.","No attendance records":"Aucun relevé de présence","Attendance updates will appear here.":"Les relevés de présence apparaîtront ici.","Record attendance":"Enregistrer une présence","Status":"Statut","Present":"Présent","Absent":"Absent","Late":"En retard","Excused":"Excusé","Note":"Remarque","Optional":"Facultatif","Save attendance":"Enregistrer la présence","Delete":"Supprimer","Delete this record?":"Supprimer cet élément ?","This will permanently remove this event.":"Cet événement sera supprimé définitivement.","This will permanently remove this assignment.":"Ce devoir sera supprimé définitivement.","This will permanently remove this grade.":"Cette note sera supprimée définitivement.","This will permanently remove this attendance record.":"Ce relevé de présence sera supprimé définitivement.","Cancel":"Annuler","Add a story":"Ajouter une story",
     "ACCOUNT":"COMPTE","Manage your profile, sign-in details, and session.":"Gérez votre profil, vos identifiants et votre session.","App preferences":"Préférences de l’application","Language":"Langue","English":"Anglais","French":"Français","Arabic":"Arabe","Dark appearance":"Mode sombre","Use dark colors across the app.":"Utiliser le thème sombre dans l’application.","Groups":"Groupes","View and manage your groups, or invite people to a new one.":"Consultez et gérez vos groupes, ou invitez des personnes.","My groups":"Mes groupes","New group":"Nouveau groupe","Profile information":"Informations du profil","Display name":"Nom affiché","Biography":"Biographie","Class or school year":"Classe ou année scolaire","Profile picture":"Photo de profil","Cover image":"Image de couverture","Keep my profile private":"Garder mon profil privé","Save profile":"Enregistrer le profil","Change email":"Modifier l’adresse e-mail","Current email":"Adresse e-mail actuelle","New email":"Nouvelle adresse e-mail","Confirm with current password":"Confirmer avec le mot de passe actuel","Update email":"Mettre à jour l’adresse e-mail","Change password":"Modifier le mot de passe","Current password":"Mot de passe actuel","New password":"Nouveau mot de passe","Confirm new password":"Confirmer le nouveau mot de passe","Update password":"Mettre à jour le mot de passe","Sign out":"Déconnexion","End your K.SELMA session on this device.":"Terminer votre session K.SELMA sur cet appareil.","Log out":"Se déconnecter",
     "Create something":"Créer","Share a moment with your school community.":"Partagez un moment avec votre communauté scolaire.","Create post":"Créer une publication","Add story":"Ajouter une story","Like":"J’aime","Comment":"Commenter","Repost":"Republier","Share":"Partager","Write a kind comment…":"Écrivez un commentaire bienveillant…","Send":"Envoyer","Your feed is ready":"Votre fil est prêt","Be the first to share something with your community.":"Soyez le premier à partager quelque chose avec votre communauté.","Your post is live.":"Votre publication est en ligne.","Reposted to your feed.":"Publication republiée dans votre fil.","Post link copied.":"Lien de la publication copié.","All caught up":"Vous êtes à jour","New school updates will show up here.":"Les nouvelles de l’école apparaîtront ici.","Posts & reposts":"Publications et republications","About":"À propos","Nothing posted yet":"Aucune publication pour le moment","When they share with the community, it will appear here.":"Les publications partagées apparaîtront ici.","Close":"Fermer","Save new password":"Enregistrer le nouveau mot de passe",
-    "Welcome, administrator":"Bienvenue, administrateur","School at a glance":"L’école en bref","Your school space":"Votre espace scolaire","Account":"Compte","Administrator":"Administrateur","Quick tip":"Astuce","A gentle reminder":"Petit rappel","Private & caring":"Privé et bienveillant","Online now":"En ligne","Active in 24 hours":"Actifs dans les 24 heures","Total accounts":"Nombre de comptes","Updated live":"Mis à jour en direct","Unique accounts":"Comptes uniques","Registered users":"Utilisateurs inscrits","Activity over the last 24 hours":"Activité des dernières 24 heures","Accounts":"Comptes","Invitation codes":"Codes d’invitation","Generate codes":"Générer des codes","Recent codes":"Codes récents","PROGRAM DISTRIBUTION":"DISTRIBUTION DES PROGRAMMES","Settings":"Paramètres","Notifications":"Notifications","Messages":"Messages","Explore":"Découvrir","Profile":"Profil","Work":"Espace admin","Mark all read":"Tout marquer comme lu",
+    "Welcome, administrator":"Bienvenue, administrateur","School at a glance":"L’école en bref","Your school space":"Votre espace scolaire","Account":"Compte","Administrator":"Administrateur","Quick tip":"Astuce","A gentle reminder":"Petit rappel","Private & caring":"Privé et bienveillant","Online now":"En ligne","Total accounts":"Nombre de comptes","Updated live":"Mis à jour en direct","Registered users":"Utilisateurs inscrits","All school levels":"Tous les niveaux scolaires","No level":"Aucun niveau","Accounts":"Comptes","Group management":"Gestion des groupes","Browse every group and open its conversation.":"Parcourez tous les groupes et ouvrez leurs conversations.","Open group":"Ouvrir le groupe","No groups yet":"Aucun groupe pour le moment","Groups created by your school community will appear here.":"Les groupes créés par la communauté scolaire apparaîtront ici.","Invitation codes":"Codes d’invitation","Generate codes":"Générer des codes","Recent codes":"Codes récents","PROGRAM DISTRIBUTION":"DISTRIBUTION DES PROGRAMMES","Settings":"Paramètres","Notifications":"Notifications","Messages":"Messages","Explore":"Découvrir","Profile":"Profil","Work":"Espace admin","Mark all read":"Tout marquer comme lu",
     "From":"De","You":"Vous","Sent":"Envoyé","Member":"Membre","just now":"à l’instant","Choose a valid school level.":"Choisissez un niveau scolaire valide.","Event added.":"Événement ajouté.","Assignment added.":"Devoir ajouté.","Grade saved.":"Note enregistrée.","Attendance saved.":"Présence enregistrée.","School record deleted.":"Élément scolaire supprimé."
   },
   ar: {
     "YOUR SCHOOL COMMUNITY":"مجتمعكم المدرسي","WELCOME BACK":"مرحبًا بعودتك","School life,":"الحياة المدرسية،","closer together.":"أقرب معًا.","Sign in to your portal":"سجّل الدخول إلى حسابك","Pick up right where your classes and community are.":"تابع دروسك وتواصل مع مجتمعك المدرسي.","Username":"اسم المستخدم","Password":"كلمة المرور","Enter your username":"أدخل اسم المستخدم","Enter your password":"أدخل كلمة المرور","Sign in":"تسجيل الدخول","A thoughtful digital campus, built for K.SELMA Private School.":"فضاء رقمي متكامل لمدرسة K.SELMA الخاصة.",
-    "Home":"الرئيسية","Create post":"إنشاء منشور","Notifications":"الإشعارات","Explore":"استكشف","My program":"برنامجي","Messages":"الرسائل","Work":"الإدارة","Settings":"الإعدادات","Profile":"الملف الشخصي","School tools":"الأدوات المدرسية",
+    "Home":"الرئيسية","Create post":"إنشاء منشور","Notifications":"الإشعارات","Explore":"استكشف","My program":"برنامجي","Files":"الملفات","Teacher library":"مكتبة الأستاذ","Messages":"الرسائل","Work":"الإدارة","Settings":"الإعدادات","Profile":"الملف الشخصي","School tools":"الأدوات المدرسية",
+    "Group management":"إدارة المجموعات",
     "Your story":"قصتك","Add a story":"أضف قصة","View your story":"شاهد قصتك","Add another story":"أضف قصة أخرى","Share a story":"شارك قصة","Add a photo or short video":"أضف صورة أو مقطع فيديو قصير","Caption":"وصف","Add a little note…":"أضف ملاحظة…","Share story":"نشر القصة","Stories are visible to your school level and expire after 24 hours.":"تظهر القصص لمستواك الدراسي وتنتهي بعد 24 ساعة.","Your story is live for 24 hours.":"قصتك منشورة لمدة 24 ساعة.",
     "Find your people":"تعرّف على زملائك","Discover classmates and connect within your school community.":"اكتشف زملاءك وتواصل مع مجتمع المدرسة.","Search names or usernames…":"ابحث بالاسم أو اسم المستخدم…","No accounts found":"لم يتم العثور على حسابات","Try another name or username.":"جرّب اسمًا أو اسم مستخدم آخر.","Message":"رسالة",
     "PROGRAM ROOM":"فضاء البرنامج","Your personal timetables and school documents, all in one place.":"جداولك ووثائقك المدرسية في مكان واحد.","Documents assigned to your account.":"الوثائق المخصصة لحسابك.","No programs sent yet":"لم يتم إرسال برامج بعد","Your program room is ready":"فضاء برنامجك جاهز","When your school shares a timetable with you, it will appear here.":"ستظهر هنا الجداول التي تشاركها المدرسة معك.","Open ↗":"فتح ↗","Download":"تنزيل",
     "K.SELMA ACADEMICS":"الدراسة في K.SELMA","Keep school dates, assignments, grades, and attendance in one place.":"تابع مواعيد المدرسة والواجبات والنتائج والحضور في مكان واحد.","Calendar":"التقويم","Assignments":"الواجبات","Grades":"النتائج","Attendance":"الحضور","No upcoming events":"لا توجد فعاليات قادمة","School events and important dates will appear here.":"ستظهر هنا فعاليات المدرسة والمواعيد المهمة.","Add a calendar event":"إضافة فعالية إلى التقويم","Event title":"عنوان الفعالية","Details":"التفاصيل","Date":"التاريخ","School level":"المستوى الدراسي","Start time":"وقت البدء","End time":"وقت الانتهاء","Add event":"إضافة فعالية","All day":"طوال اليوم","All school levels":"جميع المستويات","No assignments yet":"لا توجد واجبات بعد","New assignments and due dates will show up here.":"ستظهر هنا الواجبات ومواعيد تسليمها.","Add an assignment":"إضافة واجب","Title":"العنوان","Instructions":"التعليمات","Due date":"موعد التسليم","Add assignment":"إضافة الواجب","No grades recorded":"لا توجد نتائج مسجلة","Your assessment results will appear here.":"ستظهر هنا نتائج تقييماتك.","Record a grade":"تسجيل نتيجة","Student":"التلميذ","Select a student":"اختر تلميذًا","Subject":"المادة","Assessment":"التقييم","Score":"النتيجة","Maximum score":"العلامة القصوى","Assessment date":"تاريخ التقييم","Save grade":"حفظ النتيجة","No active student accounts are available in your school scope.":"لا توجد حسابات تلاميذ نشطة في مستواك الدراسي.","No attendance records":"لا توجد سجلات حضور","Attendance updates will appear here.":"ستظهر هنا تحديثات الحضور.","Record attendance":"تسجيل الحضور","Status":"الحالة","Present":"حاضر","Absent":"غائب","Late":"متأخر","Excused":"بعذر","Note":"ملاحظة","Optional":"اختياري","Save attendance":"حفظ الحضور","Delete":"حذف","Delete this record?":"حذف هذا السجل؟","This will permanently remove this event.":"سيتم حذف هذه الفعالية نهائيًا.","This will permanently remove this assignment.":"سيتم حذف هذا الواجب نهائيًا.","This will permanently remove this grade.":"سيتم حذف هذه النتيجة نهائيًا.","This will permanently remove this attendance record.":"سيتم حذف سجل الحضور نهائيًا.","Cancel":"إلغاء","Add story":"أضف قصة",
     "ACCOUNT":"الحساب","Manage your profile, sign-in details, and session.":"أدر ملفك الشخصي وبيانات الدخول والجلسة.","App preferences":"تفضيلات التطبيق","Language":"اللغة","English":"الإنجليزية","French":"الفرنسية","Arabic":"العربية","Dark appearance":"المظهر الداكن","Use dark colors across the app.":"استخدم الألوان الداكنة في التطبيق.","Groups":"المجموعات","View and manage your groups, or invite people to a new one.":"اعرض مجموعاتك أو أدرها أو ادعُ أشخاصًا إلى مجموعة جديدة.","My groups":"مجموعاتي","New group":"مجموعة جديدة","Profile information":"معلومات الملف الشخصي","Display name":"الاسم الظاهر","Biography":"نبذة شخصية","Class or school year":"القسم أو السنة الدراسية","Profile picture":"الصورة الشخصية","Cover image":"صورة الغلاف","Keep my profile private":"اجعل ملفي الشخصي خاصًا","Save profile":"حفظ الملف الشخصي","Change email":"تغيير البريد الإلكتروني","Current email":"البريد الإلكتروني الحالي","New email":"البريد الإلكتروني الجديد","Confirm with current password":"التأكيد بكلمة المرور الحالية","Update email":"تحديث البريد الإلكتروني","Change password":"تغيير كلمة المرور","Current password":"كلمة المرور الحالية","New password":"كلمة المرور الجديدة","Confirm new password":"تأكيد كلمة المرور الجديدة","Update password":"تحديث كلمة المرور","Sign out":"تسجيل الخروج","End your K.SELMA session on this device.":"إنهاء جلسة K.SELMA على هذا الجهاز.","Log out":"تسجيل الخروج",
     "Create something":"إنشاء","Share a moment with your school community.":"شارك لحظة مع مجتمع مدرستك.","Add story":"إضافة قصة","Like":"إعجاب","Comment":"تعليق","Repost":"إعادة النشر","Share":"مشاركة","Write a kind comment…":"اكتب تعليقًا لطيفًا…","Send":"إرسال","Your feed is ready":"خلاصتك جاهزة","Be the first to share something with your community.":"كن أول من يشارك شيئًا مع مجتمعك.","Your post is live.":"تم نشر منشورك.","Reposted to your feed.":"تمت إعادة نشر المنشور في خلاصتك.","Post link copied.":"تم نسخ رابط المنشور.","All caught up":"لا توجد تحديثات جديدة","New school updates will show up here.":"ستظهر هنا أخبار المدرسة الجديدة.","Posts & reposts":"المنشورات وإعادات النشر","About":"حول","Nothing posted yet":"لا توجد منشورات بعد","When they share with the community, it will appear here.":"ستظهر هنا المنشورات التي تتم مشاركتها.","Close":"إغلاق","Save new password":"حفظ كلمة المرور الجديدة",
-    "Welcome, administrator":"مرحبًا أيها المدير","School at a glance":"نظرة عامة على المدرسة","Your school space":"مساحتك المدرسية","Account":"الحساب","Administrator":"مدير","Quick tip":"نصيحة","A gentle reminder":"تذكير","Private & caring":"خصوصية واهتمام","Online now":"متصل الآن","Active in 24 hours":"نشط خلال 24 ساعة","Total accounts":"إجمالي الحسابات","Updated live":"تحديث مباشر","Unique accounts":"حسابات فريدة","Registered users":"المستخدمون المسجلون","Activity over the last 24 hours":"النشاط خلال آخر 24 ساعة","Accounts":"الحسابات","Invitation codes":"رموز الدعوة","Generate codes":"إنشاء الرموز","Recent codes":"الرموز الأخيرة","PROGRAM DISTRIBUTION":"توزيع البرامج","Mark all read":"تحديد الكل كمقروء",
+    "Welcome, administrator":"مرحبًا أيها المدير","School at a glance":"نظرة عامة على المدرسة","Your school space":"مساحتك المدرسية","Account":"الحساب","Administrator":"مدير","Quick tip":"نصيحة","A gentle reminder":"تذكير","Private & caring":"خصوصية واهتمام","Online now":"متصل الآن","Total accounts":"إجمالي الحسابات","Updated live":"تحديث مباشر","Registered users":"المستخدمون المسجلون","All school levels":"جميع المستويات الدراسية","No level":"لا يوجد مستوى","Accounts":"الحسابات","Group management":"إدارة المجموعات","Browse every group and open its conversation.":"تصفّح جميع المجموعات وافتح محادثاتها.","Open group":"افتح المجموعة","No groups yet":"لا توجد مجموعات بعد","Groups created by your school community will appear here.":"ستظهر هنا المجموعات التي أنشأها مجتمع المدرسة.","Invitation codes":"رموز الدعوة","Generate codes":"إنشاء الرموز","Recent codes":"الرموز الأخيرة","PROGRAM DISTRIBUTION":"توزيع البرامج","Mark all read":"تحديد الكل كمقروء",
     "From":"من","You":"أنت","Sent":"تم الإرسال","Member":"عضو","just now":"الآن","Choose a valid school level.":"اختر مستوى دراسيًا صالحًا.","Event added.":"تمت إضافة الفعالية.","Assignment added.":"تمت إضافة الواجب.","Grade saved.":"تم حفظ النتيجة.","Attendance saved.":"تم حفظ الحضور.","School record deleted.":"تم حذف السجل المدرسي."
   }
 };
 Object.assign(translations.fr, {
+  "Homework":"Devoirs","Send homework":"Envoyer le devoir","Homework sent.":"Devoir envoyé.","No homework yet":"Aucun devoir pour le moment","New homework images and due dates will show up here.":"Les nouvelles images de devoirs et leurs échéances apparaîtront ici.","Keep school dates, homework, grades, and attendance in one place.":"Retrouvez les dates, devoirs, notes et présences au même endroit.","Choose an image before sending the homework.":"Choisissez une image avant d’envoyer le devoir.","This will permanently remove this homework.":"Ce devoir sera supprimé définitivement.",
+  "Account management":"Gestion des comptes","Send a timetable to a school year":"Envoyer un emploi du temps à une année scolaire","Send one image to every active student in the selected year. It will appear in their Program Room.":"Envoyez une image à tous les élèves actifs de l’année sélectionnée. Elle apparaîtra dans leur espace programme.","School year":"Année scolaire","Choose a school year":"Choisir une année scolaire","No student years found":"Aucune année scolaire trouvée","Could not load school years":"Impossible de charger les années scolaires","Send to this school year":"Envoyer à cette année scolaire","No active students were found in this school year.":"Aucun élève actif trouvé dans cette année scolaire.",
+  "TEACHER FILE LIBRARY":"BIBLIOTHÈQUE DE L’ENSEIGNANT","Save your teaching files privately, organized by subject.":"Enregistrez vos fichiers pédagogiques en privé, classés par matière.","File title":"Titre du fichier","Subject":"Matière","Choose PDF, TXT, CSV, or MP4":"Choisir PDF, TXT, CSV ou MP4","Save file":"Enregistrer le fichier","My teaching files":"Mes fichiers pédagogiques","Saved files stay private to your teacher account.":"Vos fichiers enregistrés restent privés à votre compte enseignant.","No teaching files yet":"Aucun fichier pédagogique","Upload a file to start organizing your teaching materials.":"Ajoutez un fichier pour commencer à organiser vos documents pédagogiques.","Choose a valid PDF, TXT, CSV, or MP4 file smaller than 12 MB.":"Choisissez un fichier PDF, TXT, CSV ou MP4 valide de moins de 12 Mo.","File saved to your library.":"Fichier enregistré dans votre bibliothèque.","Delete teaching file?":"Supprimer ce fichier pédagogique ?","This file will be permanently deleted from your library.":"Ce fichier sera définitivement supprimé de votre bibliothèque.","Choose a file":"Choisir un fichier","Attach a file":"Joindre un fichier","Attach an image":"Joindre un fichier","Write a message or attach a file first.":"Écrivez un message ou joignez un fichier d’abord.","Choose an image, PDF, TXT, CSV, or MP4 file smaller than 12 MB.":"Choisissez une image, un PDF, un fichier TXT, CSV ou MP4 de moins de 12 Mo.",
+  "TEACHER FILES":"FICHIERS ENSEIGNANTS","Add file":"Ajouter un fichier","Images, PDF, MP4, TXT, CSV, DOC/DOCX, JS, HTML, CSS, JSON · max 12 MB":"Images, PDF, MP4, TXT, CSV, DOC/DOCX, JS, HTML, CSS, JSON · max 12 Mo","Choose a supported file smaller than 12 MB.":"Choisissez un fichier pris en charge de moins de 12 Mo.",
+  "FILE MANAGEMENT":"GESTION DES FICHIERS","Manage shared school files and upload a document for an account.":"Gérez les fichiers scolaires partagés et envoyez un document à un compte.","Browse and download documents shared with your account.":"Consultez et téléchargez les documents partagés avec votre compte.","Upload a file":"Envoyer un fichier","Recipient account":"Compte destinataire","Choose an account":"Choisir un compte","Upload file":"Envoyer le fichier","Choose PDF or image":"Choisir un PDF ou une image","Shared files":"Fichiers partagés","Your files":"Vos fichiers","To":"À","No files shared yet":"Aucun fichier partagé","No files yet":"Aucun fichier","Uploaded documents will appear here.":"Les documents envoyés apparaîtront ici.","Documents shared with you will appear here.":"Les documents partagés avec vous apparaîtront ici.","Choose a PDF, JPEG, PNG, or WebP file smaller than 8 MB.":"Choisissez un PDF, JPEG, PNG ou WebP de moins de 8 Mo.","Choose a PDF or image to upload.":"Choisissez un PDF ou une image à envoyer.","File uploaded.":"Fichier envoyé.","File deleted.":"Fichier supprimé.","Delete this file?":"Supprimer ce fichier ?","This will permanently remove this document.":"Ce document sera supprimé définitivement.",
   "ADMIN WORKSPACE":"ESPACE ADMINISTRATEUR","Manage accounts, send programs, and create registration codes.":"Gérez les comptes, envoyez les programmes et créez des codes d’inscription.","ACCOUNT MANAGEMENT":"GESTION DES COMPTES","Search a registered account to send a program or reset access.":"Recherchez un compte pour envoyer un programme ou réinitialiser son accès.","Search name, username, email, or ID…":"Rechercher un nom, identifiant, e-mail ou ID…","Filter by school level":"Filtrer par niveau scolaire","All levels":"Tous les niveaux","Filter by account type":"Filtrer par type de compte","All account types":"Tous les types de compte","Students":"Élèves","Teachers":"Enseignants","Send an image to a school level":"Envoyer une image à un niveau scolaire","Send one image to every active account at the selected level. It will appear in each person’s Program Room.":"Envoyez une image à chaque compte actif du niveau choisi. Elle apparaîtra dans l’espace programme de chacun.","Document title":"Titre du document","Choose an image":"Choisir une image","Send to everyone at this level":"Envoyer à tout ce niveau","No invitation codes generated yet.":"Aucun code d’invitation généré.","Used":"Utilisé","Ready":"Disponible","No accounts match.":"Aucun compte correspondant.","Choose an account and preview a PDF or image first.":"Choisissez un compte et prévisualisez d’abord un PDF ou une image.","Image delivered to":"Image envoyée à","No conversations yet":"Aucune conversation","Start one from an account in Explore.":"Commencez une conversation depuis un compte dans Découvrir.","Group invitations":"Invitations de groupe","Invited by":"Invité par","Decline":"Refuser","Join":"Rejoindre","No groups yet":"Aucun groupe","Create a group to bring people together.":"Créez un groupe pour rassembler des personnes.","Create a group":"Créer un groupe","Group name":"Nom du groupe","Name your group":"Nommez votre groupe","Group photo":"Photo du groupe","Invite people":"Inviter des personnes","Create group and invite":"Créer le groupe et inviter","No other active accounts are available.":"Aucun autre compte actif disponible.","Choose at least one person to invite.":"Choisissez au moins une personne à inviter.","Group created and invitations sent.":"Groupe créé et invitations envoyées.","Manage":"Gérer","Pending invitations":"Invitations en attente","Invite more people":"Inviter d’autres personnes","No other accounts are available to invite.":"Aucun autre compte à inviter.","Save changes and invite selected":"Enregistrer et inviter la sélection","Group updated.":"Groupe mis à jour.","Group updated and invitations sent.":"Groupe mis à jour et invitations envoyées.","Delete group":"Supprimer le groupe","Delete this group?":"Supprimer ce groupe ?","Delete permanently":"Supprimer définitivement","This permanently deletes the group, its invitations, and all its messages for everyone.":"Le groupe, ses invitations et tous ses messages seront définitivement supprimés pour tous.","Conversation unavailable":"Conversation indisponible","Choose a conversation from your list.":"Choisissez une conversation dans votre liste.","Say hello 👋":"Dites bonjour 👋","Your conversation starts here.":"Votre conversation commence ici.","Write a message…":"Écrivez un message…","Attach an image":"Joindre une image","Write a message or attach a file first.":"Écrivez un message ou joignez d’abord un fichier.","The moments and messages you might have missed.":"Les actualités et messages que vous avez manqués.","A little snapshot of a K.SELMA community member.":"Un aperçu d’un membre de la communauté K.SELMA.","Choose a new password":"Choisissez un nouveau mot de passe","Your administrator gave you a one-time temporary password. Create a new password to continue.":"Votre administrateur vous a donné un mot de passe temporaire à usage unique. Créez-en un nouveau pour continuer.","The new passwords do not match.":"Les nouveaux mots de passe ne correspondent pas.","Your room could not be loaded.":"Impossible de charger votre espace.","We couldn’t load this right now":"Impossible de charger pour le moment","Try again":"Réessayer","Choose a file smaller than 8 MB.":"Choisissez un fichier de moins de 8 Mo.","Choose a story file smaller than 8 MB.":"Choisissez une story de moins de 8 Mo.","Remove this repost from your feed?":"Retirer cette republication de votre fil ?","Repost options":"Options de republication","Repost removed.":"Republication supprimée.","You joined the group.":"Vous avez rejoint le groupe.","Group invitation declined.":"Invitation de groupe refusée.","Invitation code copied.":"Code d’invitation copié.","Sign out?":"Se déconnecter ?","Stay here":"Rester ici","You’ll be signed out of this device. You can sign back in whenever you’re ready.":"Vous serez déconnecté de cet appareil. Vous pourrez vous reconnecter quand vous le souhaitez.","Delete permanently":"Supprimer définitivement","Attendance":"Présences"
 });
 Object.assign(translations.ar, {
+  "Homework":"الواجبات","Send homework":"إرسال الواجب","Homework sent.":"تم إرسال الواجب.","No homework yet":"لا توجد واجبات بعد","New homework images and due dates will show up here.":"ستظهر صور الواجبات الجديدة ومواعيدها هنا.","Keep school dates, homework, grades, and attendance in one place.":"تابع مواعيد المدرسة والواجبات والنتائج والحضور في مكان واحد.","Choose an image before sending the homework.":"اختر صورة قبل إرسال الواجب.","This will permanently remove this homework.":"سيتم حذف هذا الواجب نهائيًا.",
+  "Account management":"إدارة الحسابات","Send a timetable to a school year":"إرسال جدول إلى سنة دراسية","Send one image to every active student in the selected year. It will appear in their Program Room.":"أرسل صورة إلى جميع التلاميذ النشطين في السنة المحددة، وستظهر في فضاء البرنامج الخاص بهم.","School year":"السنة الدراسية","Choose a school year":"اختر سنة دراسية","No student years found":"لا توجد سنوات دراسية","Could not load school years":"تعذر تحميل السنوات الدراسية","Send to this school year":"إرسال إلى هذه السنة الدراسية","No active students were found in this school year.":"لم يتم العثور على تلاميذ نشطين في هذه السنة الدراسية.",
+  "TEACHER FILE LIBRARY":"مكتبة الأستاذ","Save your teaching files privately, organized by subject.":"احفظ ملفاتك التعليمية بشكل خاص ورتبها حسب المادة.","File title":"عنوان الملف","Subject":"المادة","Choose PDF, TXT, CSV, or MP4":"اختر PDF أو TXT أو CSV أو MP4","Save file":"حفظ الملف","My teaching files":"ملفاتي التعليمية","Saved files stay private to your teacher account.":"تبقى ملفاتك المحفوظة خاصة بحسابك كأستاذ.","No teaching files yet":"لا توجد ملفات تعليمية بعد","Upload a file to start organizing your teaching materials.":"ارفع ملفًا لبدء تنظيم موادك التعليمية.","Choose a valid PDF, TXT, CSV, or MP4 file smaller than 12 MB.":"اختر ملف PDF أو TXT أو CSV أو MP4 صالحًا وأصغر من 12 ميغابايت.","File saved to your library.":"تم حفظ الملف في مكتبتك.","Delete teaching file?":"حذف هذا الملف التعليمي؟","This file will be permanently deleted from your library.":"سيتم حذف هذا الملف نهائيًا من مكتبتك.","Choose a file":"اختر ملفًا","Attach a file":"إرفاق ملف","Attach an image":"إرفاق ملف","Write a message or attach a file first.":"اكتب رسالة أو أرفق ملفًا أولًا.","Choose an image, PDF, TXT, CSV, or MP4 file smaller than 12 MB.":"اختر صورة أو ملف PDF أو TXT أو CSV أو MP4 أصغر من 12 ميغابايت.",
+  "TEACHER FILES":"ملفات الأستاذ","Add file":"إضافة ملف","Images, PDF, MP4, TXT, CSV, DOC/DOCX, JS, HTML, CSS, JSON · max 12 MB":"صور، PDF، MP4، TXT، CSV، DOC/DOCX، JS، HTML، CSS، JSON · الحد الأقصى 12 ميغابايت","Choose a supported file smaller than 12 MB.":"اختر ملفًا مدعومًا أصغر من 12 ميغابايت.",
+  "FILE MANAGEMENT":"إدارة الملفات","Manage shared school files and upload a document for an account.":"أدر الملفات المدرسية المشتركة وأرسل مستندًا إلى حساب.","Browse and download documents shared with your account.":"تصفح ونزّل المستندات التي تمت مشاركتها مع حسابك.","Upload a file":"إرسال ملف","Recipient account":"حساب المستلم","Choose an account":"اختر حسابًا","Upload file":"إرسال الملف","Choose PDF or image":"اختر PDF أو صورة","Shared files":"الملفات المشتركة","Your files":"ملفاتك","To":"إلى","No files shared yet":"لا توجد ملفات مشتركة","No files yet":"لا توجد ملفات","Uploaded documents will appear here.":"ستظهر المستندات المرسلة هنا.","Documents shared with you will appear here.":"ستظهر هنا المستندات التي تمت مشاركتها معك.","Choose a PDF, JPEG, PNG, or WebP file smaller than 8 MB.":"اختر ملف PDF أو JPEG أو PNG أو WebP أصغر من 8 ميغابايت.","Choose a PDF or image to upload.":"اختر ملف PDF أو صورة لإرسالها.","File uploaded.":"تم إرسال الملف.","File deleted.":"تم حذف الملف.","Delete this file?":"حذف هذا الملف؟","This will permanently remove this document.":"سيتم حذف هذا المستند نهائيًا.",
   "ADMIN WORKSPACE":"مساحة الإدارة","Manage accounts, send programs, and create registration codes.":"أدر الحسابات وأرسل البرامج وأنشئ رموز التسجيل.","ACCOUNT MANAGEMENT":"إدارة الحسابات","Search a registered account to send a program or reset access.":"ابحث عن حساب لإرسال برنامج أو إعادة ضبط الوصول.","Search name, username, email, or ID…":"ابحث بالاسم أو اسم المستخدم أو البريد أو المعرّف…","Filter by school level":"تصفية حسب المستوى الدراسي","All levels":"جميع المستويات","Filter by account type":"تصفية حسب نوع الحساب","All account types":"جميع أنواع الحسابات","Students":"التلاميذ","Teachers":"الأساتذة","Send an image to a school level":"إرسال صورة إلى مستوى دراسي","Send one image to every active account at the selected level. It will appear in each person’s Program Room.":"أرسل صورة إلى كل حساب نشط في المستوى المحدد، وستظهر في فضاء البرنامج لكل مستخدم.","Document title":"عنوان الوثيقة","Choose an image":"اختر صورة","Send to everyone at this level":"إرسال إلى الجميع في هذا المستوى","No invitation codes generated yet.":"لم يتم إنشاء رموز دعوة بعد.","Used":"مستخدم","Ready":"جاهز","No accounts match.":"لا توجد حسابات مطابقة.","Choose an account and preview a PDF or image first.":"اختر حسابًا واعرض معاينة لملف PDF أو صورة أولًا.","No conversations yet":"لا توجد محادثات بعد","Start one from an account in Explore.":"ابدأ محادثة من حساب في الاستكشاف.","Group invitations":"دعوات المجموعة","Invited by":"دعاك","Decline":"رفض","Join":"انضمام","No groups yet":"لا توجد مجموعات بعد","Create a group to bring people together.":"أنشئ مجموعة للتواصل مع الآخرين.","Create a group":"إنشاء مجموعة","Group name":"اسم المجموعة","Name your group":"سمّ مجموعتك","Group photo":"صورة المجموعة","Invite people":"دعوة أشخاص","Create group and invite":"إنشاء المجموعة وإرسال الدعوات","No other active accounts are available.":"لا توجد حسابات نشطة أخرى.","Choose at least one person to invite.":"اختر شخصًا واحدًا على الأقل لدعوته.","Group created and invitations sent.":"تم إنشاء المجموعة وإرسال الدعوات.","Manage":"إدارة","Pending invitations":"الدعوات المعلّقة","Invite more people":"دعوة المزيد","No other accounts are available to invite.":"لا توجد حسابات أخرى لدعوتها.","Save changes and invite selected":"حفظ التغييرات ودعوة المحددين","Group updated.":"تم تحديث المجموعة.","Group updated and invitations sent.":"تم تحديث المجموعة وإرسال الدعوات.","Delete group":"حذف المجموعة","Delete this group?":"حذف هذه المجموعة؟","Delete permanently":"حذف نهائي","This permanently deletes the group, its invitations, and all its messages for everyone.":"سيؤدي ذلك إلى حذف المجموعة ودعواتها وجميع رسائلها نهائيًا للجميع.","Conversation unavailable":"المحادثة غير متاحة","Choose a conversation from your list.":"اختر محادثة من قائمتك.","Say hello 👋":"ألقِ التحية 👋","Your conversation starts here.":"تبدأ محادثتك هنا.","Write a message…":"اكتب رسالة…","Attach an image":"إرفاق صورة","Write a message or attach a file first.":"اكتب رسالة أو أرفق ملفًا أولًا.","The moments and messages you might have missed.":"الأحداث والرسائل التي ربما فاتتك.","A little snapshot of a K.SELMA community member.":"نبذة عن أحد أعضاء مجتمع K.SELMA.","Choose a new password":"اختر كلمة مرور جديدة","Your administrator gave you a one-time temporary password. Create a new password to continue.":"منحك المدير كلمة مرور مؤقتة لمرة واحدة. أنشئ كلمة مرور جديدة للمتابعة.","The new passwords do not match.":"كلمتا المرور الجديدتان غير متطابقتين.","Your room could not be loaded.":"تعذر تحميل مساحتك.","We couldn’t load this right now":"تعذر التحميل الآن","Try again":"أعد المحاولة","Choose a file smaller than 8 MB.":"اختر ملفًا أصغر من 8 ميغابايت.","Choose a story file smaller than 8 MB.":"اختر ملف قصة أصغر من 8 ميغابايت.","Remove this repost from your feed?":"إزالة إعادة النشر من خلاصتك؟","Repost options":"خيارات إعادة النشر","Repost removed.":"تم حذف إعادة النشر.","You joined the group.":"انضممت إلى المجموعة.","Group invitation declined.":"تم رفض دعوة المجموعة.","Invitation code copied.":"تم نسخ رمز الدعوة.","Sign out?":"تسجيل الخروج؟","Stay here":"ابق هنا","You’ll be signed out of this device. You can sign back in whenever you’re ready.":"سيتم تسجيل خروجك من هذا الجهاز. يمكنك تسجيل الدخول مجددًا متى شئت.","Attendance":"الحضور"
+});
+Object.assign(translations.fr, {
+  "Send to your students":"Envoyer à vos élèves","Only students in your school level and selected year can see it.":"Seuls les élèves de votre niveau et de l’année choisie peuvent le voir.",
+  "Change student level":"Changer le niveau de l’élève","Choose a school level":"Choisir un niveau scolaire","Update level":"Mettre à jour le niveau","Student level updated.":"Niveau de l’élève mis à jour.",
+  "School year":"Année scolaire","Title":"Titre","Message (optional)":"Message (facultatif)","Write instructions or a text message…":"Écrivez des consignes ou un message…",
+  "Attach PDF or image (optional)":"Joindre un PDF ou une image (facultatif)","Choose a school year":"Choisir une année scolaire","No active student years found":"Aucune année scolaire active","Could not load school years":"Impossible de charger les années scolaires",
+  "Send to this year":"Envoyer à cette année","Send to students":"Envoyer aux élèves","Write a message or attach a PDF or image.":"Écrivez un message ou joignez un PDF ou une image.",
+  "All":"Tout","Admin":"Administration","Teacher":"Enseignant","TEXT MESSAGE":"MESSAGE TEXTE","Messages and documents shared with your school year.":"Messages et documents partagés avec votre année scolaire.",
+  "Send to a school year":"Envoyer à une année scolaire","Send a text message, PDF, or image to every active student in the selected year.":"Envoyez un message texte, un PDF ou une image à tous les élèves actifs de l’année choisie."
+});
+Object.assign(translations.ar, {
+  "Send to your students":"إرسال إلى تلاميذك","Only students in your school level and selected year can see it.":"سيشاهده فقط التلاميذ في مستواك والسنة التي تختارها.",
+  "Change student level":"تغيير مستوى التلميذ","Choose a school level":"اختر المستوى الدراسي","Update level":"تحديث المستوى","Student level updated.":"تم تحديث مستوى التلميذ.",
+  "School year":"السنة الدراسية","Title":"العنوان","Message (optional)":"الرسالة (اختياري)","Write instructions or a text message…":"اكتب التعليمات أو الرسالة النصية…",
+  "Attach PDF or image (optional)":"إرفاق PDF أو صورة (اختياري)","Choose a school year":"اختر سنة دراسية","No active student years found":"لا توجد سنوات دراسية نشطة","Could not load school years":"تعذر تحميل السنوات الدراسية",
+  "Send to this year":"إرسال إلى هذه السنة","Send to students":"إرسال إلى التلاميذ","Write a message or attach a PDF or image.":"اكتب رسالة أو أرفق PDF أو صورة.",
+  "All":"الكل","Admin":"الإدارة","Teacher":"الأستاذ","TEXT MESSAGE":"رسالة نصية","Messages and documents shared with your school year.":"الرسائل والوثائق المرسلة إلى سنتك الدراسية.",
+  "Send to a school year":"إرسال إلى سنة دراسية","Send a text message, PDF, or image to every active student in the selected year.":"أرسل رسالة نصية أو PDF أو صورة إلى جميع التلاميذ النشطين في السنة المختارة."
 });
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
@@ -185,6 +215,18 @@ function setRoom(room) {
     toast("Work is only available to administrators.");
     return;
   }
+  if (room === "files" && state.user?.role !== "teacher") {
+    toast("The file library is only available to teachers.");
+    return;
+  }
+  if (room === "accounts" && state.user?.role !== "admin") {
+    toast("Account management is only available to administrators.");
+    return;
+  }
+  if (room === "admin-groups" && state.user?.role !== "admin") {
+    toast("Group management is only available to administrators.");
+    return;
+  }
   state.room = room;
   if (room !== "profile") state.profileId = null;
   $$(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.room === room || (room === "settings" && item.dataset.room === "profile")));
@@ -194,8 +236,14 @@ function setRoom(room) {
 }
 function setSignedIn(user) {
   state.user = user;
+  if (state.room === "files" && user.role !== "teacher") state.room = "home";
   if (location.pathname === "/login") history.replaceState(null, "", "/");
   $$('[data-room="work"]').forEach((item) => item.classList.toggle("hidden", user.role !== "admin"));
+  $$('[data-room="accounts"]').forEach((item) => item.classList.toggle("hidden", user.role !== "admin"));
+  $$('[data-room="admin-groups"]').forEach((item) => item.classList.toggle("hidden", user.role !== "admin"));
+  $$('[data-room="program"]').forEach((item) => item.classList.toggle("hidden", user.role === "admin"));
+  $$('[data-room="files"]').forEach((item) => item.classList.toggle("hidden", user.role !== "teacher"));
+  $$(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.room === state.room || (state.room === "settings" && item.dataset.room === "profile")));
   if (user.mustChangePassword) {
     if (state.presenceTimer) clearInterval(state.presenceTimer);
     state.presenceTimer = null;
@@ -226,12 +274,15 @@ async function renderRoom() {
     if (state.room === "home") await renderHome(root);
     if (state.room === "explore") await renderExplore(root);
     if (state.room === "program") await renderProgram(root);
+    if (state.room === "files" && state.user.role === "teacher") await renderTeacherFiles(root);
     if (state.room === "school") await renderSchoolTools(root);
     if (state.room === "messages") await renderMessages(root);
     if (state.room === "notifications") await renderNotifications(root);
     if (state.room === "profile") await renderProfile(root, state.profileId || state.user.id);
     if (state.room === "settings") await renderSettings(root);
     if (state.room === "work" && state.user.role === "admin") await renderWork(root);
+    if (state.room === "accounts" && state.user.role === "admin") await renderAccounts(root);
+    if (state.room === "admin-groups" && state.user.role === "admin") await renderAdminGroups(root);
   } catch (error) {
     root.innerHTML = `${pageHead("Something went wrong", "Your room could not be loaded.")}${empty("We couldn’t load this right now", error.message, "↻")}<button class="subtle-button" onclick="renderRoom()">Try again</button>`;
   }
@@ -307,6 +358,50 @@ function readFile(file) {
     reader.readAsDataURL(file);
   });
 }
+async function prepareProfileImage(file) {
+  const maxBytes = 5 * 1024 * 1024;
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    throw new Error("Choose a JPEG, PNG, or WebP profile image.");
+  }
+  if (typeof createImageBitmap !== "function") {
+    if (file.size <= maxBytes) return readFile(file);
+    throw new Error("This browser cannot resize large images. Choose an image smaller than 5 MB.");
+  }
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error("Could not open this image. Choose a JPEG, PNG, or WebP file.");
+  }
+  try {
+    const canvas = document.createElement("canvas");
+    const maxDimension = 1600;
+    for (let scale = 1; scale >= 0.5; scale *= 0.75) {
+      const ratio = Math.min(1, maxDimension * scale / Math.max(bitmap.width, bitmap.height));
+      canvas.width = Math.max(1, Math.round(bitmap.width * ratio));
+      canvas.height = Math.max(1, Math.round(bitmap.height * ratio));
+      canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(result => result ? resolve(result) : reject(new Error("Could not prepare this profile image.")), "image/webp", 0.86);
+      });
+      if (blob.size <= maxBytes) return await readFile(blob);
+    }
+    throw new Error("This profile image is too large to prepare. Choose a smaller image.");
+  } finally {
+    bitmap.close();
+  }
+}
+function normalizeDocumentDataUrl(file, data) {
+  const extension = file.name.split(".").pop().toLowerCase();
+  const mimeByExtension = {
+    pdf:"application/pdf", txt:"text/plain", csv:"text/csv", mp4:"video/mp4",
+    jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", webp:"image/webp",
+    doc:"application/msword", docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    js:"text/javascript", html:"text/html", htm:"text/html", css:"text/css", json:"application/json"
+  };
+  const mime = mimeByExtension[extension];
+  return mime ? data.replace(/^data:[^;]+/, `data:${mime}`) : data;
+}
 function openPostComposer() {
   showModal("Create post", `<form id="modal-post-form" class="edit-form">
     <label>Write something<textarea name="text" maxlength="2000" placeholder="What’s happening in your school world?"></textarea></label>
@@ -369,9 +464,172 @@ function accountCards(users) {
 }
 async function renderProgram(root) {
   const { programs } = await api("/api/programs");
-  root.innerHTML = `<header class="page-head"><div><p class="eyebrow">PROGRAM ROOM</p><h1>My program</h1><p>${state.user.role === "admin" ? "Documents assigned to your account." : "Your personal timetables and school documents, all in one place."}</p></div></header><div class="program-layout"><section class="program-list">
-    ${programs.length ? programs.map((doc) => `<article class="program-document"><div class="document-preview">${doc.mime.startsWith("image/") ? `<img src="/api/programs/${doc.id}/file" alt="${escapeHtml(doc.title)}">` : `<div class="pdf-preview"><span>PDF</span><b>${escapeHtml(doc.file_name)}</b></div>`}</div><div class="document-info"><span class="doc-icon">${doc.mime === "application/pdf" ? "PDF" : "IMG"}</span><div><b>${escapeHtml(doc.title)}</b><small>From ${escapeHtml(doc.sender_name)} · ${dateLabel(doc.created_at)}</small></div><a class="subtle-button download" href="/api/programs/${doc.id}/file" target="_blank" rel="noopener">Open ↗</a><a class="subtle-button download" href="/api/programs/${doc.id}/file" download="${escapeHtml(doc.file_name)}">Download</a></div></article>`).join("") : empty(state.user.role === "admin" ? "No programs sent yet" : "Your program room is ready", state.user.role === "admin" ? "Send a document to a student using the panel." : "When your school shares a timetable with you, it will appear here.", "▤")}
-    </section></div>`;
+  const isTeacher = state.user.role === "teacher";
+  const filteredPrograms = programs.filter(program => program.sender_role === state.programSender);
+  root.innerHTML = `<header class="page-head"><div><p class="eyebrow">PROGRAM ROOM</p><h1>My program</h1><p>Messages and documents shared with your school year.</p></div></header>
+    ${isTeacher ? `<section class="surface program-compose-card"><div class="program-compose-heading"><div><h2>Send to your students</h2><p>Only students in your school level and selected year can see it.</p></div></div>
+      <form id="teacher-program-form" class="edit-form">
+        <label>School level<input value="${escapeHtml(state.user.schoolLevel)}" readonly></label>
+        <label>School year<select id="teacher-program-year" name="schoolYear" required disabled><option value="">Loading years…</option></select></label>
+        <label>Title<input name="title" maxlength="100" required placeholder="e.g. Mathematics revision"></label>
+        <label>Message (optional)<textarea name="content" maxlength="5000" placeholder="Write instructions or a text message…"></textarea></label>
+        <label class="upload-area">Attach PDF or image (optional)<input id="teacher-program-file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp"></label>
+        <div id="teacher-program-preview"></div><div id="teacher-program-error" class="form-error" role="alert"></div>
+        <button id="teacher-program-submit" class="primary-button admin-send" type="submit" disabled>Send to this year</button>
+      </form>
+    </section>` : ""}
+    <nav class="program-filters" aria-label="Filter program messages">
+      <button type="button" class="${state.programSender === "admin" ? "active" : ""}" data-action="program-sender-filter" data-sender="admin">Admin</button>
+      <button type="button" class="${state.programSender === "teacher" ? "active" : ""}" data-action="program-sender-filter" data-sender="teacher">Teacher</button>
+    </nav>
+    <section class="program-list">
+      ${filteredPrograms.length ? filteredPrograms.map((doc) => {
+        const fileUrl = doc.file_name ? `/api/programs/${encodeURIComponent(doc.id)}/file` : "";
+        const preview = doc.mime.startsWith("image/")
+          ? `<div class="document-preview"><img src="${fileUrl}" alt="${escapeHtml(doc.title)}"></div>`
+          : doc.mime === "application/pdf"
+            ? `<div class="document-preview"><div class="pdf-preview"><span>PDF</span><b>${escapeHtml(doc.file_name)}</b></div></div>`
+            : `<div class="program-text-preview"><span>TEXT MESSAGE</span><p>${escapeHtml(doc.content || "")}</p></div>`;
+        const fileActions = fileUrl ? `<a class="subtle-button download" href="${fileUrl}" target="_blank" rel="noopener">Open ↗</a><a class="subtle-button download" href="${fileUrl}" download="${escapeHtml(doc.file_name)}">Download</a>` : "";
+        const body = doc.mime !== "text/plain" && doc.content ? `<p class="program-message-body">${escapeHtml(doc.content)}</p>` : "";
+        return `<article class="program-document">${preview}<div class="document-info"><span class="doc-icon">${doc.mime === "application/pdf" ? "PDF" : doc.mime.startsWith("image/") ? "IMG" : "TXT"}</span><div><b>${escapeHtml(doc.title)}</b><small>From ${escapeHtml(doc.sender_name)} · ${doc.sender_role === "teacher" ? "Teacher" : "Admin"} · ${dateLabel(doc.created_at)}</small></div>${fileActions}</div>${body}</article>`;
+      }).join("") : empty("No program messages yet", `Messages and documents from ${state.programSender === "teacher" ? "teachers" : "the admin"} will appear here.`, "▤")}
+    </section>`;
+  if (isTeacher) await bindProgramBroadcastForm($("#teacher-program-form"), $("#teacher-program-year"), state.user.schoolLevel, "teacher-program");
+}
+async function bindProgramBroadcastForm(form, yearSelect, schoolLevel, prefix) {
+  const submitButton = $(`#${prefix}-submit`);
+  const errorElement = $(`#${prefix}-error`);
+  const fileInput = $(`#${prefix}-file`);
+  const preview = $(`#${prefix}-preview`);
+  const levelSelect = form.querySelector('[name="schoolLevel"]');
+  let attachment = null;
+  const loadYears = async () => {
+    submitButton.disabled = true;
+    yearSelect.disabled = true;
+    yearSelect.innerHTML = `<option value="">Loading years…</option>`;
+    errorElement.textContent = "";
+    try {
+      const currentLevel = levelSelect ? levelSelect.value : schoolLevel;
+      const query = currentLevel ? `?level=${encodeURIComponent(currentLevel)}` : "";
+      const result = await api(`/api/programs/years${query}`);
+      if (!Array.isArray(result.years)) throw new Error("Could not load school years. Refresh the app and try again.");
+      const { years } = result;
+      yearSelect.innerHTML = years.length
+        ? `<option value="">Choose a school year</option>${years.map(year => `<option value="${escapeHtml(year)}">${escapeHtml(year)}</option>`).join("")}`
+        : `<option value="">No active student years found</option>`;
+      yearSelect.disabled = years.length === 0;
+      submitButton.disabled = yearSelect.disabled;
+    } catch (error) {
+      yearSelect.innerHTML = `<option value="">Could not load school years</option>`;
+      yearSelect.disabled = true;
+      submitButton.disabled = true;
+      errorElement.textContent = error.message;
+    }
+  };
+  if (levelSelect) levelSelect.addEventListener("change", loadYears);
+  await loadYears();
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files[0];
+    attachment = null;
+    preview.innerHTML = "";
+    errorElement.textContent = "";
+    if (!file) return;
+    if (!["application/pdf", "image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) {
+      fileInput.value = "";
+      errorElement.textContent = "Choose a PDF, JPEG, PNG, or WebP file smaller than 8 MB.";
+      return;
+    }
+    try {
+      attachment = { data:await readFile(file), name:file.name };
+      preview.innerHTML = file.type.startsWith("image/")
+        ? `<img class="preview-media" src="${attachment.data}" alt="Attachment preview">`
+        : `<div class="pdf-preview" style="height:90px"><span>PDF</span><b>${escapeHtml(file.name)}</b></div>`;
+    } catch (error) { errorElement.textContent = error.message; }
+  });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    errorElement.textContent = "";
+    const values = new FormData(form);
+    const content = String(values.get("content") || "").trim();
+    if (!content && !attachment) {
+      errorElement.textContent = "Write a message or attach a PDF or image.";
+      return;
+    }
+    try {
+      const result = await send("/api/programs/bulk", {
+        schoolLevel:levelSelect ? levelSelect.value : schoolLevel,
+        schoolYear:values.get("schoolYear"),
+        title:values.get("title"),
+        content,
+        file:attachment?.data || null,
+        fileName:attachment?.name || null
+      });
+      form.reset();
+      attachment = null;
+      preview.innerHTML = "";
+      await renderRoom();
+      toast(`Message sent to ${result.recipientCount} students.`);
+    } catch (error) { errorElement.textContent = error.message; }
+  });
+}
+async function renderTeacherFiles(root) {
+  if (state.user?.role !== "teacher") throw new Error("This library is only available to teachers.");
+  const { files } = await api("/api/teacher/files");
+  root.innerHTML = `<header class="page-head teacher-library-head"><div><p class="eyebrow">TEACHER FILES</p><h1>Files</h1><p>Save your teaching files privately, organized by subject.</p></div><button type="button" class="subtle-button teacher-library-add" data-action="toggle-teacher-file-form" aria-controls="teacher-file-form-panel" aria-expanded="false"><span class="teacher-library-add-icon" aria-hidden="true">+</span><span>Add file</span></button></header>
+    <section id="teacher-file-form-panel" class="surface teacher-library-form hidden"><h2>Upload a file</h2><p class="muted teacher-file-types">Images, PDF, MP4, TXT, CSV, DOC/DOCX, JS, HTML, CSS, JSON · max 12 MB</p><form id="teacher-file-form" class="edit-form">
+      <label>File title<input id="teacher-file-title" name="title" maxlength="120" required placeholder="e.g. Fractions exercises"></label>
+      <label>Subject<input name="subject" maxlength="80" required placeholder="e.g. Mathematics"></label>
+      <label class="upload-area">Choose a file<input id="teacher-file-input" type="file" accept=".pdf,.txt,.csv,.mp4,.jpg,.jpeg,.png,.webp,.doc,.docx,.js,.html,.htm,.css,.json,application/pdf,text/plain,text/csv,video/mp4,image/jpeg,image/png,image/webp,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/javascript,text/html,text/css,application/json" required></label>
+      <div id="teacher-file-name" class="muted"></div><div id="teacher-file-error" class="form-error" role="alert"></div>
+      <button class="primary-button admin-send" type="submit">Save file</button>
+    </form></section>
+    <section class="file-library"><h2>My teaching files</h2><p class="muted">Saved files stay private to your teacher account.</p><div class="program-list">
+      ${files.length ? files.map(file => `<article class="program-document teacher-file-card"><div class="document-info"><span class="doc-icon">${escapeHtml(file.file_name.split(".").pop().toUpperCase())}</span><div class="teacher-file-meta"><b>${escapeHtml(file.title)}</b><small>${escapeHtml(file.file_name)} · ${dateLabel(file.created_at)}</small><span class="teacher-file-subject">${escapeHtml(file.subject)}</span></div><div class="teacher-file-actions"><a class="subtle-button download" href="/api/teacher/files/${encodeURIComponent(file.id)}/file" download="${escapeHtml(file.file_name)}">Download</a><button type="button" class="subtle-button file-delete" data-action="confirm-delete-teacher-file" data-id="${escapeHtml(file.id)}">Delete</button></div></div></article>`).join("") : empty("No teaching files yet", "Upload a file to start organizing your teaching materials.", "▤")}
+    </div></section>`;
+  const input = $("#teacher-file-input");
+  const errorElement = $("#teacher-file-error");
+  let selectedFile = null;
+  input.addEventListener("change", async () => {
+    const file = input.files[0];
+    selectedFile = null;
+    $("#teacher-file-name").textContent = "";
+    errorElement.textContent = "";
+    if (!file) return;
+    const extension = file.name.split(".").pop().toLowerCase();
+    if (!["pdf", "txt", "csv", "mp4", "jpg", "jpeg", "png", "webp", "doc", "docx", "js", "html", "htm", "css", "json"].includes(extension) || file.size > 12 * 1024 * 1024) {
+      input.value = "";
+      errorElement.textContent = "Choose a supported file smaller than 12 MB.";
+      return;
+    }
+    try {
+      selectedFile = { data:normalizeDocumentDataUrl(file, await readFile(file)), name:file.name };
+      $("#teacher-file-name").textContent = file.name;
+    } catch (error) {
+      errorElement.textContent = error.message;
+    }
+  });
+  $("#teacher-file-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    errorElement.textContent = "";
+    if (!selectedFile) {
+      errorElement.textContent = "Choose a supported file smaller than 12 MB.";
+      return;
+    }
+    const form = new FormData(event.currentTarget);
+    try {
+      await send("/api/teacher/files", {
+        title:form.get("title"),
+        subject:form.get("subject"),
+        file:selectedFile.data,
+        fileName:selectedFile.name
+      });
+      toast("File saved to your library.");
+      await renderRoom();
+    } catch (error) {
+      errorElement.textContent = error.message;
+    }
+  });
 }
 function schoolLevelOptions(user) {
   const levels = user.role === "admin"
@@ -392,21 +650,22 @@ function schoolToolDeleteButton(kind, id, label) {
   return `<button type="button" class="subtle-button school-delete" data-action="delete-school-record" data-kind="${kind}" data-id="${escapeHtml(id)}" aria-label="Delete ${escapeHtml(label)}">Delete</button>`;
 }
 async function renderSchoolTools(root) {
+  const canManage = state.user.role === "admin" || state.user.role === "teacher";
+  const canManageAssignments = state.user.role === "teacher";
   const [calendarData, assignmentData, recordData] = await Promise.all([
     api("/api/school/calendar"),
-    api("/api/school/assignments"),
+    canManageAssignments || state.user.role === "student"
+      ? api("/api/school/assignments")
+      : Promise.resolve({ assignments:[] }),
     api("/api/school/records")
   ]);
-  const canManage = state.user.role === "admin" || state.user.role === "teacher";
-  const tab = ["calendar", "assignments", "grades", "attendance"].includes(state.schoolTab)
-    ? state.schoolTab
-    : "calendar";
   const tabs = [
     ["calendar", "Calendar"],
-    ["assignments", "Assignments"],
+    ...(state.user.role === "admin" ? [] : [["assignments", "Assignments"]]),
     ["grades", "Grades"],
     ["attendance", "Attendance"]
   ];
+  const tab = tabs.some(([key]) => key === state.schoolTab) ? state.schoolTab : "calendar";
   const studentById = new Map(recordData.students.map(student => [String(student.id), student]));
   let content = "";
 
@@ -429,13 +688,15 @@ async function renderSchoolTools(root) {
     content = `<div class="school-record-list">${assignmentData.assignments.length ? assignmentData.assignments.map(assignment => `
       <article class="surface school-record-card">
         <div class="school-record-date"><b>${escapeHtml(schoolDateLabel(assignment.due_date))}</b><small>Due date</small></div>
-        <div class="school-record-copy"><h3>${escapeHtml(assignment.title)}</h3><p>${escapeHtml(assignment.description || "")}</p><small>${assignment.level === "all" ? "All school levels" : escapeHtml(assignment.level)}</small></div>
-        ${canManage ? schoolToolDeleteButton("assignments", assignment.id, "assignment") : ""}
+        <div class="school-record-copy"><h3>${escapeHtml(assignment.title)}</h3><p>${escapeHtml(assignment.description || "")}</p><small>${assignment.level === "all" ? "All school levels" : escapeHtml(assignment.level)}</small>${assignment.has_image ? `<img class="school-assignment-image" src="/api/school/assignments/${encodeURIComponent(assignment.id)}/image" alt="Homework: ${escapeHtml(assignment.title)}" loading="lazy">` : ""}</div>
+        ${canManageAssignments ? schoolToolDeleteButton("assignments", assignment.id, "assignment") : ""}
       </article>`).join("") : empty("No assignments yet", "New assignments and due dates will show up here.", "✓")}</div>
-      ${canManage ? `<form id="school-assignment-form" class="surface edit-form school-form">
+      ${canManageAssignments ? `<form id="school-assignment-form" class="surface edit-form school-form">
         <h2>Add an assignment</h2>
         <label>Title<input name="title" maxlength="100" required></label>
         <label>Instructions<textarea name="description" maxlength="2000"></textarea></label>
+        <label class="upload-area">Choose an image<input id="school-assignment-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <div id="school-assignment-image-preview"></div>
         <div class="school-form-row"><label>Due date<input name="dueDate" type="date" required value="${new Date().toISOString().slice(0, 10)}"></label><label>School level<select name="level">${schoolLevelOptions(state.user)}</select></label></div>
         <div class="form-error" data-school-error></div><button class="primary-button" type="submit">Add assignment</button>
       </form>` : ""}`;
@@ -505,9 +766,53 @@ function bindSchoolToolForms(root) {
     title:form.get("title"), description:form.get("description"), date:form.get("date"),
     startTime:form.get("startTime"), endTime:form.get("endTime"), level:form.get("level")
   }), "Event added.");
-  bindForm("#school-assignment-form", "/api/school/assignments", form => ({
-    title:form.get("title"), description:form.get("description"), dueDate:form.get("dueDate"), level:form.get("level")
-  }), "Assignment added.");
+  const assignmentForm = $("#school-assignment-form", root);
+  if (assignmentForm) {
+    let homeworkImage = null;
+    const imageInput = $("#school-assignment-image", assignmentForm);
+    const imagePreview = $("#school-assignment-image-preview", assignmentForm);
+    const errorElement = $("[data-school-error]", assignmentForm);
+    imageInput.addEventListener("change", async () => {
+      homeworkImage = null;
+      imagePreview.innerHTML = "";
+      errorElement.textContent = "";
+      const file = imageInput.files[0];
+      if (!file) return;
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) {
+        imageInput.value = "";
+        errorElement.textContent = "Choose a JPEG, PNG, or WebP image smaller than 8 MB.";
+        return;
+      }
+      try {
+        homeworkImage = await readFile(file);
+        imagePreview.innerHTML = `<img class="preview-media" src="${homeworkImage}" alt="Homework image preview">`;
+      } catch (error) {
+        errorElement.textContent = error.message;
+      }
+    });
+    assignmentForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      errorElement.textContent = "";
+      if (!homeworkImage) {
+        errorElement.textContent = "Choose an image before adding the assignment.";
+        return;
+      }
+      const form = new FormData(assignmentForm);
+      try {
+        await send("/api/school/assignments", {
+          title:form.get("title"),
+          description:form.get("description"),
+          dueDate:form.get("dueDate"),
+          level:form.get("level"),
+          image:homeworkImage
+        });
+        await renderRoom();
+        toast("Assignment added.");
+      } catch (error) {
+        errorElement.textContent = error.message;
+      }
+    });
+  }
   bindForm("#school-grade-form", "/api/school/grades", form => ({
     studentId:form.get("studentId"), subject:form.get("subject"), assessment:form.get("assessment"),
     score:Number(form.get("score")), maximum:Number(form.get("maximum")), date:form.get("date")
@@ -516,65 +821,96 @@ function bindSchoolToolForms(root) {
     studentId:form.get("studentId"), date:form.get("date"), status:form.get("status"), note:form.get("note")
   }), "Attendance saved.");
 }
-async function renderWork(root) {
-  const [dashboard, accountData, codeData] = await Promise.all([
-    api("/api/admin/dashboard"),
-    api("/api/admin/accounts"),
-    api("/api/admin/access-codes")
-  ]);
-  root.innerHTML = `<header class="page-head"><div><p class="eyebrow">ADMIN WORKSPACE</p><h1>Work</h1><p>Manage accounts, send programs, and create registration codes.</p></div></header>
-    <section class="work-metrics">
-      <article class="surface work-metric"><small>Online now</small><b id="work-active-now">${dashboard.activeNow}</b><span>Updated live</span></article>
-      <article class="surface work-metric"><small>Active in 24 hours</small><b id="work-active-24h">${dashboard.active24h}</b><span>Unique accounts</span></article>
-      <article class="surface work-metric"><small>Total accounts</small><b id="work-total-accounts">${dashboard.totalAccounts}</b><span>Registered users</span></article>
-    </section>
-    <section class="surface work-chart-card"><div class="work-section-heading"><div><h2>Activity over the last 24 hours</h2><p>Hourly unique active accounts, refreshed every 15 seconds.</p></div><span id="work-chart-error" class="form-error" aria-live="polite"></span></div><div id="work-chart">${activityChart(dashboard.history)}</div></section>
-    <div class="work-tools-grid">
-      <section class="surface work-tool-card"><p class="eyebrow">ACCOUNT MANAGEMENT</p><h2>Accounts</h2><p>Search a registered account to send a program or reset access.</p>
-        <label class="search-box"><span>⌕</span><input id="admin-search" placeholder="Search name, username, email, or ID…" autocomplete="off"></label>
-        <label class="admin-level-filter">Filter by school level<select id="admin-level-filter"><option value="">All levels</option><option value="Primaire">Primaire</option><option value="CEM">CEM</option><option value="Lycée">Lycée</option></select></label>
-        <label class="admin-level-filter">Filter by account type<select id="admin-role-filter"><option value="">All account types</option><option value="student">Students</option><option value="teacher">Teachers</option></select></label>
-        <div id="admin-accounts" class="admin-account-results">${adminAccounts(accountData.accounts)}</div>
-        <div id="admin-file-panel">${state.selectedAdmin ? adminUploadForm(state.selectedAdmin) : ""}</div>
-      </section>
-      <section class="surface work-tool-card access-code-card"><p class="eyebrow">REGISTRATION</p><h2>Invitation codes</h2><p>Generate one-time codes for student or teacher accounts. Full codes are shown once.</p>
-        <form id="access-code-form" class="edit-form">
-          <label>School level<select name="schoolLevel"><option value="Primaire">Primaire</option><option value="CEM">CEM</option><option value="Lycée">Lycée</option></select></label>
-          <label>Account type<select name="role"><option value="student">Student</option><option value="teacher">Teacher</option></select></label>
-          <label>Number of codes<input name="count" type="number" min="1" max="50" value="1" required></label>
-          <button class="primary-button admin-send">Generate codes</button>
-        </form>
-        <div id="new-invite-codes" class="generated-code-list"></div>
-        <h3>Recent codes</h3><div id="access-code-history">${accessCodeHistory(codeData.codes)}</div>
-      </section>
-      <section class="surface work-tool-card bulk-program-card"><p class="eyebrow">PROGRAM DISTRIBUTION</p><h2>Send an image to a school level</h2><p>Send one image to every active account at the selected level. It will appear in each person’s Program Room.</p>
-        <form id="bulk-program-form" class="edit-form">
-          <label>School level<select name="schoolLevel"><option value="Primaire">Primaire</option><option value="CEM">CEM</option><option value="Lycée">Lycée</option></select></label>
-          <label>Document title<input name="title" maxlength="100" required placeholder="e.g. Class timetable"></label>
-          <label class="upload-area">Choose an image<input id="bulk-program-file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-          <div id="bulk-program-preview"></div>
-          <div id="bulk-program-error" class="form-error" aria-live="polite"></div>
-          <button class="primary-button admin-send" type="submit">Send to everyone at this level</button>
-        </form>
-        <p id="bulk-program-result" class="bulk-program-result" role="status" aria-live="polite"></p>
-      </section>
-    </div>`;
+async function renderAccounts(root) {
+  const { accounts } = await api("/api/admin/accounts");
+  if (state.selectedAdmin) {
+    state.selectedAdmin = accounts.find(account => String(account.id) === String(state.selectedAdmin.id)) || null;
+  }
+  root.innerHTML = `<header class="page-head"><div><p class="eyebrow">ACCOUNT MANAGEMENT</p><h1>Account management</h1><p>Search accounts and send a timetable or document to an individual account.</p></div></header>
+    <section class="surface work-tool-card account-management-card">
+      <label class="search-box"><span>⌕</span><input id="admin-search" placeholder="Search name, username, email, or ID…" autocomplete="off"></label>
+      <label class="admin-level-filter">Filter by school level<select id="admin-level-filter"><option value="">All levels</option><option value="Primaire">Primaire</option><option value="CEM">CEM</option><option value="Lycée">Lycée</option></select></label>
+      <label class="admin-level-filter">Filter by account type<select id="admin-role-filter"><option value="">All account types</option><option value="student">Students</option><option value="teacher">Teachers</option></select></label>
+      <div id="admin-accounts" class="admin-account-results">${adminAccounts(accounts)}</div>
+      <div id="admin-file-panel">${state.selectedAdmin ? adminUploadForm(state.selectedAdmin) : ""}</div>
+    </section>`;
   const input = $("#admin-search");
   const levelFilter = $("#admin-level-filter");
   const roleFilter = $("#admin-role-filter");
+  let filterRequest = 0;
   const filterAccounts = async () => {
+    const requestId = ++filterRequest;
     try {
       const query = new URLSearchParams();
       if (input.value.trim()) query.set("q", input.value.trim());
       if (levelFilter.value) query.set("level", levelFilter.value);
       if (roleFilter.value) query.set("role", roleFilter.value);
       const result = await api(`/api/admin/accounts?${query}`);
+      if (requestId !== filterRequest || state.room !== "accounts") return;
       $("#admin-accounts").innerHTML = adminAccounts(result.accounts);
-    } catch (error) { toast(error.message); }
+    } catch (error) {
+      if (requestId === filterRequest && state.room === "accounts") toast(error.message);
+    }
   };
   input.addEventListener("input", filterAccounts);
   levelFilter.addEventListener("change", filterAccounts);
   roleFilter.addEventListener("change", filterAccounts);
+  if (state.workTimer) clearInterval(state.workTimer);
+  state.workTimer = setInterval(filterAccounts, 15000);
+  if (state.selectedAdmin) {
+    bindAdminProgramForm();
+    if (state.selectedAdmin.role === "student") bindAdminSchoolLevelForm(state.selectedAdmin);
+  }
+}
+async function renderAdminGroups(root) {
+  const { groups } = await api("/api/admin/groups");
+  root.innerHTML = `<header class="page-head"><div><p class="eyebrow">ADMIN WORKSPACE</p><h1>Group management</h1><p>Browse every group and open its conversation.</p></div></header>
+    <section class="surface work-tool-card admin-groups-card">
+      <div class="admin-groups-list">${groups.length ? groups.map(group => `<article class="admin-group-row">
+        ${avatar({ avatar:group.image || group.name?.[0] || "G", display_name:group.name })}
+        <div class="admin-group-copy"><b>${escapeHtml(group.name)}</b><small>${group.member_count} members · ${group.invited_count} pending invitations · Created by ${escapeHtml(group.created_by_name || "Unknown")}</small></div>
+        <button class="primary-button" type="button" data-action="admin-open-group" data-id="${escapeHtml(group.id)}">Open group</button>
+      </article>`).join("") : empty("No groups yet", "Groups created by your school community will appear here.", "✉")}</div>
+    </section>`;
+}
+async function renderWork(root) {
+  const [dashboard, codeData] = await Promise.all([
+    api("/api/admin/dashboard"),
+    api("/api/admin/access-codes")
+  ]);
+  root.innerHTML = `<header class="page-head"><div><p class="eyebrow">ADMIN WORKSPACE</p><h1>Work</h1><p>Manage registration and distribute school programs.</p><span id="work-stats-error" class="form-error" aria-live="polite"></span></div></header>
+    <section class="work-metrics">
+      <article class="surface work-metric"><small>Online now</small><b id="work-active-now">${dashboard.activeNow}</b><span>Updated live</span></article>
+      <article class="surface work-metric"><small>Total accounts</small><b id="work-total-accounts">${dashboard.totalAccounts}</b><span>Registered users</span></article>
+    </section>
+    <div class="work-tools-grid">
+      <section class="surface work-tool-card access-code-card"><p class="eyebrow">REGISTRATION</p><h2>Invitation codes</h2><p>Generate one-time codes for student or teacher accounts. Full codes are shown once.</p>
+        <form id="access-code-form" class="edit-form">
+          <label>School level<select name="schoolLevel"><option value="Primaire">Primaire</option><option value="CEM">CEM</option><option value="Lycée">Lycée</option></select></label>
+          <label>Account type<select name="role"><option value="student">Student</option><option value="teacher">Teacher</option></select></label>
+          <label id="access-code-year-wrap">School year<select id="access-code-year" name="schoolYear" required disabled><option value="">Loading years…</option></select></label>
+          <div id="access-code-year-error" class="form-error" aria-live="polite"></div>
+          <label>Number of codes<input name="count" type="number" min="1" max="50" value="1" required></label>
+          <button id="access-code-submit" class="primary-button admin-send">Generate codes</button>
+        </form>
+        <div id="new-invite-codes" class="generated-code-list"></div>
+        <h3>Recent codes</h3><div id="access-code-history">${accessCodeHistory(codeData.codes)}</div>
+      </section>
+      <section class="surface work-tool-card bulk-program-card"><p class="eyebrow">PROGRAM DISTRIBUTION</p><h2>Send to a school year</h2><p>Send a text message, PDF, or image to every active student in the selected year.</p>
+        <form id="bulk-program-form" class="edit-form">
+          <label>School level<select name="schoolLevel"><option value="Primaire">Primaire</option><option value="CEM">CEM</option><option value="Lycée">Lycée</option></select></label>
+          <label>School year<select id="bulk-program-year" name="schoolYear" required disabled><option value="">Loading years…</option></select></label>
+          <label>Title<input name="title" maxlength="100" required placeholder="e.g. Class timetable"></label>
+          <label>Message (optional)<textarea name="content" maxlength="5000" placeholder="Write a text message…"></textarea></label>
+          <label class="upload-area">Attach PDF or image (optional)<input id="bulk-program-file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp"></label>
+          <div id="bulk-program-preview"></div>
+          <div id="bulk-program-error" class="form-error" aria-live="polite"></div>
+          <button id="bulk-program-submit" class="primary-button admin-send" type="submit" disabled>Send to students</button>
+        </form>
+        <p id="bulk-program-result" class="bulk-program-result" role="status" aria-live="polite"></p>
+      </section>
+    </div>`;
+  await bindProgramBroadcastForm($("#bulk-program-form"), $("#bulk-program-year"), null, "bulk-program");
   $("#access-code-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -582,6 +918,7 @@ async function renderWork(root) {
       const result = await send("/api/admin/access-codes", {
         schoolLevel:form.get("schoolLevel"),
         role:form.get("role"),
+        schoolYear:form.get("role") === "student" ? form.get("schoolYear") : null,
         count:Number(form.get("count"))
       });
       $("#new-invite-codes").innerHTML = result.codes.map((code) =>
@@ -592,103 +929,155 @@ async function renderWork(root) {
       toast("Single-use invitation codes generated.");
     } catch (error) { toast(error.message); }
   });
-  let bulkImage = null;
-  const bulkImageInput = $("#bulk-program-file");
-  bulkImageInput.addEventListener("change", async () => {
-    const file = bulkImageInput.files[0];
-    bulkImage = null;
-    $("#bulk-program-preview").innerHTML = "";
-    $("#bulk-program-error").textContent = "";
-    if (!file) return;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) {
-      bulkImageInput.value = "";
-      $("#bulk-program-error").textContent = "Choose a JPEG, PNG, or WebP image smaller than 8 MB.";
+  const accessCodeForm = $("#access-code-form");
+  const accessCodeYear = $("#access-code-year");
+  const accessCodeYearWrap = $("#access-code-year-wrap");
+  const accessCodeYearError = $("#access-code-year-error");
+  const accessCodeSubmit = $("#access-code-submit");
+  let yearRequest = 0;
+  const updateAccessCodeYears = async () => {
+    const requestId = ++yearRequest;
+    const isStudent = accessCodeForm.elements.role.value === "student";
+    accessCodeYearWrap.hidden = !isStudent;
+    accessCodeYear.required = isStudent;
+    accessCodeYear.disabled = true;
+    accessCodeSubmit.disabled = isStudent;
+    accessCodeYearError.textContent = "";
+    if (!isStudent) {
+      accessCodeYear.innerHTML = "";
+      accessCodeSubmit.disabled = false;
       return;
     }
+
+    accessCodeYear.innerHTML = `<option value="">Loading years…</option>`;
     try {
-      bulkImage = { data:await readFile(file), name:file.name };
-      $("#bulk-program-preview").innerHTML = `<img class="preview-media" src="${bulkImage.data}" alt="Image preview">`;
-    } catch (error) { $("#bulk-program-error").textContent = error.message; }
-  });
-  $("#bulk-program-form").addEventListener("submit", async event => {
-    event.preventDefault();
-    const errorElement = $("#bulk-program-error");
-    errorElement.textContent = "";
-    if (!bulkImage) {
-      errorElement.textContent = "Choose an image to send.";
-      return;
+      const schoolLevel = accessCodeForm.elements.schoolLevel.value;
+      const result = await api(`/api/programs/years?level=${encodeURIComponent(schoolLevel)}`);
+      if (requestId !== yearRequest) return;
+      if (!Array.isArray(result.years)) throw new Error("Could not load school years. Refresh the app and try again.");
+      accessCodeYear.innerHTML = result.years.length
+        ? `<option value="">Choose a school year</option>${result.years.map(year => `<option value="${escapeHtml(year)}">${escapeHtml(year)}</option>`).join("")}`
+        : `<option value="">No student years found</option>`;
+      accessCodeYear.disabled = result.years.length === 0;
+      accessCodeSubmit.disabled = result.years.length === 0;
+    } catch (error) {
+      if (requestId !== yearRequest) return;
+      accessCodeYear.innerHTML = `<option value="">Could not load school years</option>`;
+      accessCodeYearError.textContent = error.message;
     }
-    const form = new FormData(event.currentTarget);
-    try {
-      const result = await send("/api/programs/bulk", {
-        schoolLevel:form.get("schoolLevel"),
-        title:form.get("title"),
-        file:bulkImage.data,
-        fileName:bulkImage.name
-      });
-      $("#bulk-program-result").textContent = `Image sent to ${result.recipientCount} account${result.recipientCount === 1 ? "" : "s"}.`;
-      event.currentTarget.reset();
-      bulkImage = null;
-      $("#bulk-program-preview").innerHTML = "";
-      toast(`Image delivered to ${result.recipientCount} Program Room${result.recipientCount === 1 ? "" : "s"}.`);
-    } catch (error) { errorElement.textContent = error.message; }
-  });
-  if (state.selectedAdmin) bindAdminProgramForm();
+  };
+  accessCodeForm.elements.schoolLevel.addEventListener("change", updateAccessCodeYears);
+  accessCodeForm.elements.role.addEventListener("change", updateAccessCodeYears);
+  updateAccessCodeYears();
   if (state.workTimer) clearInterval(state.workTimer);
   state.workTimer = setInterval(refreshWorkStats, 15000);
-}
-function activityChart(history) {
-  const values = history.map(item => Math.max(0, Number(item.count) || 0));
-  const max = Math.max(1, ...values);
-  const points = values.map((value, index) => {
-    const x = values.length < 2 ? 360 : 16 + index * (688 / (values.length - 1));
-    const y = 164 - (value / max) * 136;
-    return `${x},${y}`;
-  }).join(" ");
-  const labels = history.filter((_, index) => index % 4 === 0).map(item =>
-    `<span>${escapeHtml(new Date(item.hour).toLocaleTimeString([], { hour:"2-digit" }))}</span>`
-  ).join("");
-  return `<svg class="activity-chart" viewBox="0 0 720 190" role="img" aria-label="Hourly active account trend for the last 24 hours">
-    <path class="chart-gridline" d="M12 28H708M12 96H708M12 164H708"></path>
-    <polyline points="${points}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
-    ${points.split(" ").map(point => `<circle cx="${point.split(",")[0]}" cy="${point.split(",")[1]}" r="3"></circle>`).join("")}
-  </svg><div class="activity-chart-labels">${labels}</div>`;
 }
 async function refreshWorkStats() {
   if (state.room !== "work" || state.user?.role !== "admin") return;
   try {
     const dashboard = await api("/api/admin/dashboard");
     $("#work-active-now").textContent = dashboard.activeNow;
-    $("#work-active-24h").textContent = dashboard.active24h;
     $("#work-total-accounts").textContent = dashboard.totalAccounts;
-    $("#work-chart").innerHTML = activityChart(dashboard.history);
-    $("#work-chart-error").textContent = "";
+    $("#work-stats-error").textContent = "";
   } catch (error) {
-    const status = $("#work-chart-error");
+    const status = $("#work-stats-error");
     if (status) status.textContent = error.message;
   }
 }
 function accessCodeHistory(codes) {
   if (!codes.length) return `<small class="muted">No invitation codes generated yet.</small>`;
-  return codes.slice(0,8).map((code) => `<div class="code-history-row"><span><code>••••-${escapeHtml(code.code_hint)}</code><small>${escapeHtml(code.school_level)} · ${escapeHtml(code.role)}</small></span><b>${code.used_at ? "Used" : "Ready"}</b></div>`).join("");
+  return codes.slice(0,8).map((code) => `<div class="code-history-row"><span><code>••••-${escapeHtml(code.code_hint)}</code><small>${escapeHtml(code.school_level)}${code.school_year ? ` · ${escapeHtml(code.school_year)}` : ""} · ${escapeHtml(code.role)}</small></span><b>${code.used_at ? "Used" : "Ready"}</b></div>`).join("");
 }
 function adminAccounts(accounts) {
   return accounts.map((person) => {
     const roleLabel = person.role === "teacher" ? "Teacher" : person.role === "admin" ? "Admin" : "Student";
-    const schoolLevel = person.schoolLevel || "No level";
+    const schoolLevel = accountSchoolLevel(person);
     return `<button type="button" class="admin-account ${String(state.selectedAdmin?.id) === String(person.id) ? "selected" : ""}" data-action="select-student" data-id="${escapeHtml(person.id)}">
     <span class="admin-account-field admin-account-email">${avatar({ username: person.username, avatar: person.avatar }, `admin-account-avatar ${person.hasStory ? "has-story" : ""}`)}<span><small>${escapeHtml(roleLabel)} · ${escapeHtml(schoolLevel)}</small><b>${escapeHtml(person.email)}</b></span></span>
     <span class="admin-account-field"><small>Username</small><b>${escapeHtml(person.username)}</b></span>
     <span class="admin-account-field"><small>Account ID</small><b>${escapeHtml(person.id)}</b></span>
+    <span class="admin-account-presence ${person.online ? "online" : "offline"}"><i aria-hidden="true"></i>${person.online ? "Online" : "Offline"}</span>
   </button>`;
   }).join("") || `<small class="muted">No accounts match.</small>`;
 }
+function accountSchoolLevel(person) {
+  if (person.role === "admin") return "All school levels";
+  const className = person.className && person.className !== "Non défini" ? person.className : "";
+  return [person.schoolLevel, className].filter(Boolean).join(" · ") || "No level";
+}
 function adminUploadForm(person) {
   const roleLabel = person.role === "teacher" ? "Teacher" : person.role === "admin" ? "Admin" : "Student";
-  return `<form id="program-form" class="edit-form"><p style="font-size:10px;color:#79859a;margin:13px 0 0">Sending to <b>${escapeHtml(person.username)}</b> · ${escapeHtml(roleLabel)} · ${escapeHtml(person.schoolLevel || "No level")}</p>
+  const schoolLevelForm = person.role === "student" ? adminSchoolLevelForm(person) : "";
+  return `<form id="program-form" class="edit-form"><p style="font-size:10px;color:#79859a;margin:13px 0 0">Sending to <b>${escapeHtml(person.username)}</b> · ${escapeHtml(roleLabel)} · ${escapeHtml(accountSchoolLevel(person))}</p>
     <label>Document title<input name="title" placeholder="e.g. Weekly timetable" required maxlength="100"></label>
     <label class="upload-area">Choose PDF or image<input id="program-file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required></label>
-    <div id="program-preview"></div><button class="primary-button admin-send" type="submit">Send to Program Room</button></form>`;
+    <div id="program-preview"></div><button class="primary-button admin-send" type="submit">Send to Program Room</button></form>${schoolLevelForm}`;
+}
+function adminSchoolLevelForm(person) {
+  const levels = ["Primaire", "CEM", "Lycée"];
+  const schoolLevelOptions = `<option value="">Choose a school level</option>${levels.map(level =>
+    `<option value="${level}" ${person.schoolLevel === level ? "selected" : ""}>${level}</option>`
+  ).join("")}`;
+  return `<form id="admin-school-level-form" class="edit-form admin-level-edit-form">
+    <h3>Change student level</h3>
+    <label>School level<select name="schoolLevel" required>${schoolLevelOptions}</select></label>
+    <label>School year<select id="admin-school-year" name="schoolYear" required disabled><option value="">Choose a school level</option></select></label>
+    <div id="admin-school-level-error" class="form-error" aria-live="polite"></div>
+    <button id="admin-school-level-submit" class="primary-button admin-send" type="submit" disabled>Update level</button>
+  </form>`;
+}
+function bindAdminSchoolLevelForm(person) {
+  const form = $("#admin-school-level-form");
+  if (!form) return;
+  const levelSelect = form.elements.schoolLevel;
+  const yearSelect = $("#admin-school-year");
+  const errorElement = $("#admin-school-level-error");
+  const submitButton = $("#admin-school-level-submit");
+  let yearRequest = 0;
+  const loadYears = async (preferredYear = "") => {
+    const requestId = ++yearRequest;
+    const schoolLevel = levelSelect.value;
+    errorElement.textContent = "";
+    yearSelect.disabled = true;
+    submitButton.disabled = true;
+    if (!schoolLevel) {
+      yearSelect.innerHTML = `<option value="">Choose a school level</option>`;
+      return;
+    }
+
+    yearSelect.innerHTML = `<option value="">Loading years…</option>`;
+    try {
+      const result = await api(`/api/programs/years?level=${encodeURIComponent(schoolLevel)}`);
+      if (requestId !== yearRequest) return;
+      if (!Array.isArray(result.years)) throw new Error("Could not load school years. Refresh the app and try again.");
+      yearSelect.innerHTML = `<option value="">Choose a school year</option>${result.years.map(year =>
+        `<option value="${escapeHtml(year)}">${escapeHtml(year)}</option>`
+      ).join("")}`;
+      if (result.years.includes(preferredYear)) yearSelect.value = preferredYear;
+      yearSelect.disabled = result.years.length === 0;
+      submitButton.disabled = result.years.length === 0;
+    } catch (error) {
+      if (requestId !== yearRequest) return;
+      yearSelect.innerHTML = `<option value="">Could not load school years</option>`;
+      errorElement.textContent = error.message;
+    }
+  };
+  levelSelect.addEventListener("change", () => loadYears());
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    errorElement.textContent = "";
+    try {
+      await send(`/api/admin/accounts/${encodeURIComponent(person.id)}/school-level`, {
+        schoolLevel:levelSelect.value,
+        schoolYear:yearSelect.value
+      });
+      toast("Student level updated.");
+      await renderRoom();
+    } catch (error) {
+      errorElement.textContent = error.message;
+    }
+  });
+  loadYears(person.schoolYear || person.className);
 }
 function bindAdminProgramForm() {
   const fileInput = $("#program-file"), formElement = $("#program-form");
@@ -743,8 +1132,8 @@ async function renderSettings(root) {
           <label>Username<input name="username" maxlength="24" required value="${escapeHtml(state.user.username)}"></label>
           <label>Biography<textarea name="bio" maxlength="300">${escapeHtml(state.user.bio)}</textarea></label>
           <label>Class or school year<input name="className" maxlength="50" value="${escapeHtml(state.user.className)}"></label>
-          <label>Profile picture<input name="avatar" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP; up to 5 MB.</small></label>
-          <label>Cover image<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP; up to 5 MB.</small></label>
+          <label>Profile picture<input name="avatar" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP; automatically resized.</small></label>
+          <label>Cover image<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP; automatically resized.</small></label>
           <label class="settings-privacy"><input name="private" type="checkbox" ${state.user.private ? "checked" : ""}> Keep my profile private</label>
           <div id="settings-profile-error" class="form-error" aria-live="polite"></div>
           <button class="primary-button" type="submit">Save profile</button>
@@ -796,9 +1185,6 @@ async function renderSettings(root) {
     error.textContent = "";
     try {
       const avatarFile = form.get("avatar"), coverFile = form.get("cover");
-      if (avatarFile.size > 5 * 1024 * 1024 || coverFile.size > 5 * 1024 * 1024) {
-        throw new Error("Profile and cover images must be 5 MB or smaller.");
-      }
       const data = {
         displayName:form.get("displayName"),
         username:form.get("username"),
@@ -806,8 +1192,8 @@ async function renderSettings(root) {
         className:form.get("className"),
         private:form.get("private") === "on"
       };
-      if (avatarFile.size) data.avatar = await readFile(avatarFile);
-      if (coverFile.size) data.cover = await readFile(coverFile);
+      if (avatarFile.size) data.avatar = await prepareProfileImage(avatarFile);
+      if (coverFile.size) data.cover = await prepareProfileImage(coverFile);
       const result = await api("/api/profile", { method:"PUT", body:JSON.stringify(data) });
       state.user = result.user;
       await renderRoom();
@@ -987,7 +1373,7 @@ async function openConversation(id, otherId) {
   pane.innerHTML = `<header class="conversation-toolbar"><button class="mobile-back" data-action="back-conversations" aria-label="Back to conversations">‹</button>${avatar({ id:isGroup ? "" : other.other_id, username:other.username, display_name:other.display_name, avatar:other.avatar },"message-avatar")}<span class="conversation-recipient"><b ${isGroup ? "" : `data-profile="${other.other_id}"`}>${escapeHtml(other.display_name)}</b><small>${isGroup ? `${other.member_count} members` : `@${escapeHtml(other.username)}`}</small></span>${isGroup ? "" : `<button class="subtle-button" style="margin-left:auto" data-action="open-profile" data-id="${other.other_id}">Profile</button>`}</header>
     <div id="message-history" class="message-history">${messageData.messages.length ? messageData.messages.map(message => messageMarkup(message, isGroup)).join("") : `<div class="chat-empty"><span><b>Say hello 👋</b>Your conversation starts here.</span></div>`}</div>
     <div id="message-attachment-preview" class="message-attachment-preview"></div>
-    <form id="message-form" class="message-compose"><button class="attach-button" type="button" data-action="select-message-file" aria-label="Attach an image" title="Attach an image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input id="message-file" type="file" accept="image/jpeg,image/png,image/webp" hidden><input class="message-text-input" name="text" placeholder="Write a message…" maxlength="2000" autocomplete="off"><button type="submit">Send</button></form>`;
+    <form id="message-form" class="message-compose"><button class="attach-button message-file-button" type="button" data-action="select-message-file" aria-label="Attach a file" title="Attach a file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input id="message-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,video/mp4,.pdf,.txt,.csv,.mp4" hidden><input class="message-text-input" name="text" placeholder="Write a message…" maxlength="2000" autocomplete="off"><button type="submit">Send</button></form>`;
   const history = $("#message-history"); history.scrollTop = history.scrollHeight;
   $("#message-form").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -1010,18 +1396,20 @@ async function openConversation(id, otherId) {
   $("#message-file").addEventListener("change", async (event) => {
     const file = event.target.files[0];
     if (!file) return;
-    if (file.size > 8 * 1024 * 1024) {
+    if (file.size > 12 * 1024 * 1024) {
       event.target.value = "";
-      toast("Choose a file smaller than 8 MB.");
+      toast("Choose an image, PDF, TXT, CSV, or MP4 file smaller than 12 MB.");
       return;
     }
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    const extension = file.name.split(".").pop().toLowerCase();
+    if (!["jpg", "jpeg", "png", "webp", "pdf", "txt", "csv", "mp4"].includes(extension)) {
       event.target.value = "";
-      toast("Choose a JPEG, PNG, or WebP image.");
+      toast("Choose an image, PDF, TXT, CSV, or MP4 file smaller than 12 MB.");
       return;
     }
     try {
-      state.messageAttachment = { dataUrl:await readFile(file), name:file.name };
+      const data = await readFile(file);
+      state.messageAttachment = { dataUrl:normalizeDocumentDataUrl(file, data), name:file.name };
       $("#message-attachment-preview").innerHTML = `<div class="attachment-chip"><span>📎 ${escapeHtml(file.name)}</span><button type="button" data-action="remove-message-file" aria-label="Remove attachment">×</button></div>`;
     } catch (error) { toast(error.message); }
   });
@@ -1036,11 +1424,15 @@ async function openConversation(id, otherId) {
   }, 4000);
 }
 function messageMarkup(message, isGroup = false) {
+  const fileUrl = `/api/conversations/${encodeURIComponent(message.conversation_id)}/messages/${encodeURIComponent(message.id)}/file`;
   const fileLink = message.file_name
-    ? `<a class="message-attachment" href="/api/conversations/${message.conversation_id}/messages/${message.id}/file" download="${escapeHtml(message.file_name)}">⬇ ${escapeHtml(message.file_name)}</a>`
+    ? `<a class="message-attachment" href="${fileUrl}" download="${escapeHtml(message.file_name)}">⬇ ${escapeHtml(message.file_name)}</a>`
     : "";
   const sender = isGroup ? `<b class="message-sender">${message.sender_id === state.user.id ? "You" : escapeHtml(message.sender_name || "Member")}</b>` : "";
-  return `<div class="message-bubble ${message.sender_id === state.user.id ? "mine" : ""}">${sender}${message.text ? escapeHtml(message.text) : ""}${message.image_data ? `<img src="${message.image_data}" alt="Message attachment">` : ""}${fileLink}<small>${dateLabel(message.created_at)}${message.sender_id === state.user.id ? " · Sent" : ""}</small></div>`;
+  const preview = message.file_mime?.startsWith("image/")
+    ? `<img src="${fileUrl}?inline=1" alt="${escapeHtml(message.file_name || "Message image")}">`
+    : message.file_mime === "video/mp4" ? `<video src="${fileUrl}?inline=1" controls preload="metadata"></video>` : "";
+  return `<div class="message-bubble ${message.sender_id === state.user.id ? "mine" : ""}">${sender}${message.text ? escapeHtml(message.text) : ""}${message.image_data ? `<img src="${message.image_data}" alt="Message attachment">` : preview}${fileLink}<small>${dateLabel(message.created_at)}${message.sender_id === state.user.id ? " · Sent" : ""}</small></div>`;
 }
 async function renderNotifications(root) {
   const { notifications } = await api("/api/notifications");
@@ -1159,6 +1551,21 @@ document.addEventListener("click", async (event) => {
   }
   const action = actionElement.dataset.action, id = actionElement.dataset.id;
   try {
+    if (action === "program-sender-filter") {
+      if (!["admin", "teacher"].includes(actionElement.dataset.sender)) throw new Error("Choose a valid sender filter.");
+      state.programSender = actionElement.dataset.sender;
+      await renderRoom();
+    }
+    if (action === "toggle-teacher-file-form") {
+      if (state.user?.role !== "teacher") throw new Error("Only teachers can manage their teaching files.");
+      const panel = $("#teacher-file-form-panel");
+      if (!panel) throw new Error("The file upload form is unavailable.");
+      const expanded = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !expanded);
+      actionElement.setAttribute("aria-expanded", String(expanded));
+      actionElement.querySelector(".teacher-library-add-icon").textContent = expanded ? "−" : "+";
+      if (expanded) $("#teacher-file-title").focus();
+    }
     if (action === "new-post") {
       showModal("Create something", `<p class="muted">Share a moment with your school community.</p>`, `<button class="subtle-button" data-action="close-modal">Cancel</button><button class="subtle-button" data-action="choose-create-post">Create post</button><button class="primary-button" data-action="choose-create-story">Add story</button>`);
     }
@@ -1200,6 +1607,11 @@ document.addEventListener("click", async (event) => {
     if (action === "open-profile") { state.profileId = id; setRoom("profile"); }
     if (action === "message-user") await beginMessage(id);
     if (action === "select-conversation") await openConversation(id, actionElement.dataset.other);
+    if (action === "admin-open-group") {
+      if (state.user?.role !== "admin") throw new Error("Only administrators can open every group.");
+      state.activeConversation = String(id);
+      await setRoom("messages");
+    }
     if (action === "back-conversations") { state.activeConversation = null; await renderRoom(); }
     if (action === "back-to-home") { state.activeConversation = null; state.messageAttachment = null; await setRoom("messages"); }
     if (action === "create-group") await openGroupComposer();
@@ -1242,6 +1654,7 @@ document.addEventListener("click", async (event) => {
       $("#admin-accounts").innerHTML = adminAccounts(accounts);
       $("#admin-file-panel").innerHTML = adminUploadForm(state.selectedAdmin);
       bindAdminProgramForm();
+      if (state.selectedAdmin.role === "student") bindAdminSchoolLevelForm(state.selectedAdmin);
     }
     if (action === "mark-read") { await send("/api/notifications/read",{}); await renderRoom(); }
     if (action === "open-notification") {
@@ -1267,6 +1680,29 @@ document.addEventListener("click", async (event) => {
       if (!deleteLabels[actionElement.dataset.kind]) throw new Error("Unknown school record type.");
       showModal("Delete this record?", `<p class="muted">This will permanently remove ${deleteLabels[actionElement.dataset.kind]}.</p>`,
         `<button class="subtle-button" data-action="close-modal">Cancel</button><button class="primary-button school-delete-confirm" data-action="confirm-school-delete" data-kind="${actionElement.dataset.kind}" data-id="${escapeHtml(id)}">Delete</button>`);
+    }
+    if (action === "confirm-delete-file") {
+      if (state.user?.role !== "admin") throw new Error("Only administrators can delete shared files.");
+      showModal("Delete this file?", `<p class="muted">This will permanently remove this document.</p>`,
+        `<button class="subtle-button" data-action="close-modal">Cancel</button><button class="primary-button school-delete-confirm" data-action="delete-file" data-id="${escapeHtml(id)}">Delete</button>`);
+    }
+    if (action === "confirm-delete-teacher-file") {
+      if (state.user?.role !== "teacher") throw new Error("Only teachers can manage their teaching files.");
+      showModal("Delete teaching file?", `<p class="muted">This file will be permanently deleted from your library.</p>`,
+        `<button class="subtle-button" data-action="close-modal">Cancel</button><button class="primary-button school-delete-confirm" data-action="delete-teacher-file" data-id="${escapeHtml(id)}">Delete</button>`);
+    }
+    if (action === "delete-teacher-file") {
+      if (state.user?.role !== "teacher") throw new Error("Only teachers can manage their teaching files.");
+      await api(`/api/teacher/files/${encodeURIComponent(id)}`, { method:"DELETE" });
+      closeModal();
+      await renderRoom();
+      toast("File deleted.");
+    }
+    if (action === "delete-file") {
+      await api(`/api/programs/${encodeURIComponent(id)}`, { method:"DELETE" });
+      closeModal();
+      await renderRoom();
+      toast("File deleted.");
     }
     if (action === "confirm-school-delete") {
       const endpoints = { calendar:"calendar", assignments:"assignments", grades:"grades", attendance:"attendance" };

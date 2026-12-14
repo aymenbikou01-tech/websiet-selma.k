@@ -1,0 +1,13 @@
+[
+  {
+    "id": "9wTJw5LN",
+    "full_name": "Administrateur",
+    "email": "admin@kselma.dz",
+    "username": "admin",
+    "role": "admin",
+    "cycle": null,
+    "status": "active",
+    "created_at": "2026-12-14T15:59:14.492Z",
+    "password_hash": "scrypt$9c079ae2e91da185e3b1f034a4d0a4eb$27588ed04c031ba818c2e1ddbdf1375ec12331c72422b8fba84a6f92958d477684cfae276a9965bdee017bfe8c8ae8a94c352d8560172607b764f186a15e362c"
+  }
+]
